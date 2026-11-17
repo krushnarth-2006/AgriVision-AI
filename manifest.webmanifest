@@ -1,0 +1,18 @@
+{
+  "name": "AgriVision AI",
+  "short_name": "AgriVision",
+  "description": "AI crop disease detection & smart farming assistant for Indian farmers.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f3d23",
+  "theme_color": "#15643a",
+  "lang": "en",
+  "categories": ["agriculture", "productivity", "education"],
+  "icons": [
+    { "src": "data/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "data/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "data/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

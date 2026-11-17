@@ -1,0 +1,147 @@
+/* AgriVision AI v3 - Krishi Saathi chatbot + disease heatmap + PWA polish. */
+
+/* ---------- Floating assistant button ---------- */
+#krishi-fab {
+  position: fixed; right: 18px; bottom: 18px; z-index: 10000;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 16px 12px 13px; border: none; cursor: pointer;
+  border-radius: 999px; box-shadow: 0 10px 26px rgba(21,100,58,.35);
+  background: linear-gradient(135deg, #1f7a3d, #15643a); color: #fff;
+  font: 600 15px/1 "Segoe UI", system-ui, sans-serif; transition: transform .15s, opacity .2s;
+}
+#krishi-fab:hover { transform: translateY(-2px); }
+#krishi-fab.hide { opacity: 0; pointer-events: none; transform: scale(.6); }
+.krishi-fab-emoji { font-size: 20px; }
+.krishi-fab-label { letter-spacing: .2px; }
+@media (max-width: 560px) { .krishi-fab-label { display: none; } #krishi-fab { padding: 13px; } }
+
+/* ---------- Chat panel ---------- */
+#krishi-panel { position: fixed; right: 18px; bottom: 18px; z-index: 10001; width: min(92vw, 384px);
+  max-height: min(78vh, 640px); display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 18px; background: #fff; box-shadow: 0 24px 60px rgba(8,40,20,.32);
+  border: 1px solid #e2efe7; animation: krishi-pop .18s ease; }
+@keyframes krishi-pop { from { transform: translateY(12px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+#krishi-panel[hidden] { display: none; }
+
+.krishi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 12px 14px; background: linear-gradient(135deg, #1f7a3d, #15643a); color: #fff; }
+.krishi-title { display: flex; align-items: center; gap: 10px; }
+.krishi-title span { font-size: 24px; }
+.krishi-title strong { display: block; font-size: 15px; }
+.krishi-llm-badge { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 600; color: #5a4500;
+  background: #ffd34d; padding: 2px 7px; border-radius: 999px; vertical-align: middle; }
+.krishi-title small { font-size: 11px; opacity: .85; }
+.krishi-head-tools { display: flex; align-items: center; gap: 6px; }
+.krishi-head-tools select { border: none; border-radius: 8px; padding: 5px 6px; font-size: 13px;
+  background: rgba(255,255,255,.18); color: #fff; cursor: pointer; }
+.krishi-head-tools select option { color: #1a1a1a; }
+.krishi-icon-btn { border: none; background: rgba(255,255,255,.16); color: #fff; cursor: pointer;
+  width: 30px; height: 30px; border-radius: 8px; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
+.krishi-icon-btn:hover { background: rgba(255,255,255,.3); }
+.krishi-icon-btn.is-on { background: #ffd34d; color: #5a4500; }
+
+.krishi-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  background: #f6fbf8; }
+.krishi-msg { display: flex; max-width: 88%; }
+.krishi-user { align-self: flex-end; }
+.krishi-bot { align-self: flex-start; }
+.krishi-bubble { padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.5;
+  white-space: pre-wrap; word-break: break-word; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.krishi-user .krishi-bubble { background: #1f7a3d; color: #fff; border-bottom-right-radius: 4px; }
+.krishi-bot .krishi-bubble { background: #fff; color: #22352a; border: 1px solid #e2efe7; border-bottom-left-radius: 4px; }
+
+.krishi-typing { display: inline-flex; gap: 4px; align-items: center; padding: 12px 14px; }
+.krishi-typing span { width: 7px; height: 7px; border-radius: 50%; background: #9fc7b0; animation: krishi-blink 1s infinite; }
+.krishi-typing span:nth-child(2) { animation-delay: .15s; } .krishi-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes krishi-blink { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
+
+.krishi-chips { display: flex; gap: 7px; padding: 8px 12px 0; overflow-x: auto; background: #f6fbf8; }
+.krishi-chip { flex: 0 0 auto; border: 1px solid #cfe6da; background: #eafaf0; color: #15643a;
+  border-radius: 999px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+.krishi-chip:hover { background: #d8f3e3; }
+
+.krishi-input-row { display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px; border-top: 1px solid #e2efe7; background: #fff; }
+#krishi-input { flex: 1; border: 1px solid #d9e6df; border-radius: 12px; padding: 9px 12px; font-size: 14px;
+  resize: none; max-height: 120px; outline: none; font-family: inherit; line-height: 1.4; }
+#krishi-input:focus { border-color: #1f7a3d; box-shadow: 0 0 0 3px rgba(31,122,61,.12); }
+.krishi-send { border: none; background: #1f7a3d; color: #fff; width: 40px; height: 40px; border-radius: 12px;
+  font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.krishi-send:hover { background: #15643a; }
+.krishi-mic.listening { background: #ff5a5a; color: #fff; animation: krishi-pulse 1s infinite; }
+@keyframes krishi-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,90,90,.5); } 50% { box-shadow: 0 0 0 6px rgba(255,90,90,0); } }
+
+@media (max-width: 560px) { #krishi-panel { right: 0; bottom: 0; width: 100vw; max-height: 100vh; border-radius: 0; } }
+
+/* ---------- Disease-region heatmap ---------- */
+.heatmap-card { margin-top: 18px; padding: 14px; border: 1px solid #e2efe7; border-radius: 16px; background: #fafffe; }
+.solution-box { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(180deg,#eafaf0,#e1f6ea); border: 1px solid #cfe6da; }
+.solution-box strong { display: block; margin-bottom: 8px; color: #0f5132; font-size: 15px; }
+.solution-box p { color: #22352a; font-size: 14px; line-height: 1.55; }
+.solution-box small { display: block; margin-top: 8px; color: #6b7f76; font-size: 11px; }
+.heatmap-card strong { display: block; margin-bottom: 10px; color: #15643a; font-size: 15px; }
+#heatCanvas { width: 100%; max-width: 300px; height: auto; border-radius: 12px; display: block;
+  margin: 0 auto; box-shadow: 0 4px 14px rgba(8,40,20,.12); background: #f1f5f3; }
+#heatStat { text-align: center; margin: 10px 0 4px; font-size: 14px; color: #22352a; }
+#heatStat b { color: #c0392b; font-size: 16px; }
+.heat-note { display: block; font-size: 11px; color: #6b7f76; line-height: 1.4; margin-top: 8px; }
+#heatToggle { margin: 6px auto 0; display: block; }
+
+@media print { #krishi-fab, #krishi-panel, .krishi-chips, #heatToggle { display: none !important; } }
+
+/* ═══════════════════════════════════════════════════════════
+   SCAN RESULT REDESIGN — full treatment plan after upload
+   ═══════════════════════════════════════════════════════════ */
+
+/* hero banner — disease name + confidence ring */
+.result-hero {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px; border-radius: 16px; margin: 14px 0;
+  background: linear-gradient(135deg, #1f7a3d 0%, #15643a 100%); color: #fff;
+}
+.result-hero.sev-bg-high    { background: linear-gradient(135deg, #c0392b, #922b21); }
+.result-hero.sev-bg-moderate{ background: linear-gradient(135deg, #d35400, #a04000); }
+.result-hero.sev-bg-low     { background: linear-gradient(135deg, #1f7a3d, #15643a); }
+.result-hero.sev-bg-none    { background: linear-gradient(135deg, #1f7a3d, #15643a); }
+
+.result-crop-label { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; opacity: .8; margin-bottom: 4px; }
+.result-disease    { font-size: 1.3rem; font-weight: 700; color: #fff; margin: 0 0 8px; }
+.result-hero .sev  { font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.2); color: #fff; }
+
+/* circular confidence ring */
+.result-conf       { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 0 0 72px; }
+.conf-circle       { position: relative; width: 64px; height: 64px; }
+.conf-circle svg   { width: 100%; height: 100%; }
+.conf-circle span  { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+                     font-size: 15px; font-weight: 700; color: #fff; }
+.result-conf small { font-size: 11px; color: rgba(255,255,255,.75); }
+
+/* ── treatment plan card ── */
+.rx-card  { background: #fff; border: 1px solid #e2efe7; border-radius: 18px; padding: 20px; margin: 16px 0; }
+.rx-title { font-size: 16px; font-weight: 700; color: #15643a; margin: 0 0 16px; }
+
+.rx-steps { display: flex; flex-direction: column; gap: 0; }
+.rx-step  { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #f0f7f3; }
+.rx-step:last-child { border-bottom: none; padding-bottom: 0; }
+
+.rx-num   { flex: 0 0 36px; height: 36px; border-radius: 50%; background: #eafaf0; border: 2px solid #cfe6da;
+            display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #15643a; }
+.rx-body  { flex: 1; }
+.rx-body strong { display: block; font-size: 14px; color: #15643a; margin-bottom: 4px; }
+.rx-body p      { font-size: 13.5px; color: #374a3d; line-height: 1.55; margin: 0; }
+
+/* step-3 fertilizer gets a highlighted background */
+.rx-step:nth-child(3) .rx-num { background: #fff8e1; border-color: #ffe082; color: #7a5c00; }
+.rx-step:nth-child(3) .rx-body strong { color: #7a5c00; }
+
+.rx-disclaimer { font-size: 11.5px; color: #6b7f76; margin-top: 14px; padding-top: 12px; border-top: 1px dashed #d9ece1; }
+
+/* remove old boxes no longer used */
+.treatment-box, .solution-box { display: none !important; }
+
+/* about page icon */
+.card .icon { font-size: 36px; margin-bottom: 10px; display: block; }
+
+@media print {
+  .rx-card, .result-hero, .alt-list { break-inside: avoid; }
+  .heatmap-card, #heatToggle { display: none !important; }
+}

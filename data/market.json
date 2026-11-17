@@ -1,0 +1,11 @@
+{
+  "note": "Sample indicative prices (INR per quintal) for demonstration. Replace with Agmarknet/eNAM data for production use.",
+  "updated": "2026-11-01",
+  "prices": [
+    {"crop": "Wheat", "price": 2400, "change": 1.2},
+    {"crop": "Rice", "price": 3200, "change": -0.6},
+    {"crop": "Maize", "price": 2100, "change": 0.4},
+    {"crop": "Potato", "price": 1500, "change": 2.1},
+    {"crop": "Soybean", "price": 4500, "change": -1.1}
+  ]
+}

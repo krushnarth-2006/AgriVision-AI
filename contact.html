@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | AgriVision AI</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><nav><h2 class="logo">🌱 AgriVision AI</h2><div><a href="index.html">Home</a><a href="ai.html">AI Detection</a><a href="dashboard.html">Dashboard</a><a href="weather.html">Weather & Risk</a><a href="about.html">About</a><a href="team.html">Team</a><a href="contact.html" class="active">Contact</a></div></nav></header>
+
+<section class="hero">
+  <h1>Contact Us 📞</h1>
+  <p>Have a question, suggestion, or want to collaborate? Reach out.</p>
+</section>
+
+<section class="container">
+
+  <div class="card info">
+    <h2>🤝 Team Details</h2>
+    <p>👩‍💻 <strong>Team Lead:</strong> Bhoomi Jain — AgriVision AI</p>
+    <p>📧 <strong>Email:</strong> <a href="mailto:bhoomijn4@gmail.com">bhoomijn4@gmail.com</a></p>
+    <p>📍 <strong>Location:</strong> Madhya Pradesh, India</p>
+    <p>🔗 <strong>GitHub:</strong> <a href="https://github.com/bhoomijn" target="_blank" rel="noopener">github.com/bhoomijn</a></p>
+    <p>🔗 <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/bhoomi-jain-3287803b5" target="_blank" rel="noopener">linkedin.com/in/bhoomi-jain</a></p>
+    <br>
+    <p>🏆 <strong>Hackathon:</strong> Build in AI for India — Team AI4India Innovators</p>
+  </div>
+
+  <div class="card">
+    <h2>💬 Send a Message</h2>
+    <form id="contactForm">
+      <input type="text" id="cName" placeholder="Your Name" required>
+      <input type="email" id="cEmail" placeholder="Your Email" required>
+      <textarea id="cMsg" rows="5" placeholder="Your message…" required></textarea>
+      <button type="submit">Send Message ✉️</button>
+    </form>
+    <p id="contactStatus" style="margin-top:12px;font-size:14px;color:#1f7a3d;display:none;">✅ Message noted! We will get back to you soon.</p>
+  </div>
+
+  <div class="card">
+    <h2>🗺️ Our Location</h2>
+    <div style="border-radius:14px;overflow:hidden;height:260px;background:#e2efe7;">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3666.237!2d77.4126!3d23.2599!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c43f2c37f1a5d%3A0x4e3dbcf28f63b90c!2sBhopal%2C+Madhya+Pradesh!5e0!3m2!1sen!2sin!4v1700000000000"
+        width="100%" height="260" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade" title="Bhopal, Madhya Pradesh"></iframe>
+    </div>
+  </div>
+
+</section>
+
+<footer><p>© 2026 AgriVision AI | Smart Agriculture Solution</p></footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const name = document.getElementById("cName").value.trim();
+  const email = document.getElementById("cEmail").value.trim();
+  const msg = document.getElementById("cMsg").value.trim();
+  if (!name || !email || !msg) return;
+  const wa = encodeURIComponent(`Hello AgriVision AI Team!\n\nName: ${name}\nEmail: ${email}\n\nMessage: ${msg}`);
+  window.open(`https://wa.me/91?text=${wa}`, "_blank");
+  const st = document.getElementById("contactStatus");
+  st.style.display = "block";
+  this.reset();
+});
+</script>
+<script src="js/chat.js"></script>
+</body>
+</html>

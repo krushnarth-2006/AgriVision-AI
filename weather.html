@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather & Risk | AgriVision AI</title><link rel="stylesheet" href="css/style.css"></head><body>
+<header><nav><h2 class="logo">🌱 AgriVision AI</h2><div><a href="index.html">Home</a><a href="ai.html">AI Detection</a><a href="dashboard.html">Dashboard</a><a href="weather.html" class="active">Weather & Risk</a><a href="about.html">About</a><a href="team.html">Team</a><a href="contact.html">Contact</a></div></nav></header>
+<section class="hero" style="min-height:auto;padding:60px max(8vw,28px)"><div><h1 style="font-size:clamp(32px,4vw,48px)">🌦 Weather & Disease Risk</h1>
+<p>Live forecast plus crop-disease risk that tells you when to scout and spray.</p></div></section>
+<section class="dashboard-page" style="padding-top:40px">
+<div class="weather-section" style="padding:0">
+<div class="weather-actions"><span id="weatherStatus">Choose a location to load live weather.</span><span><select id="citySelect"></select> <button type="button" id="weatherButton">Use my location</button></span></div>
+<div class="weather-card"><h2 id="temperature">--</h2><h3>Temperature</h3><p id="condition">Current conditions</p></div>
+<div class="weather-card"><h2 id="humidity">--</h2><h3>Humidity</h3><p>Relative humidity</p></div>
+<div class="weather-card"><h2 id="rain">--</h2><h3>Precipitation</h3><p id="irrigationAdvice">Irrigation advice appears here</p></div></div>
+<div class="dash-block"><h2>7-day forecast</h2><div class="forecast" id="forecast"><p class="empty-history" style="grid-column:1/-1">Load weather to see the forecast.</p></div></div>
+<div class="dash-block"><h2>🦠 Disease risk right now</h2><div id="riskList"><p class="empty-history">Load weather to see which diseases current conditions favour.</p></div>
+<p class="section-note">Risk uses rule-of-thumb temperature and humidity ranges (data/risk_rules.json). It is advisory, not a diagnosis.</p></div>
+<div class="dash-block market"><h2>🌾 Crop market prices</h2><div id="marketList"></div><p class="market-note" id="marketNote"></p></div>
+</section>
+<footer><p>© 2026 AgriVision AI | Smart Agriculture Solution</p></footer>
+<script src="js/script.js"></script>
+<script src="js/chat.js"></script>
+</body></html>

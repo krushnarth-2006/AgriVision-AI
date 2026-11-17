@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | AgriVision AI</title><link rel="stylesheet" href="css/style.css"></head><body>
+<header><nav><h2 class="logo">🌱 AgriVision AI</h2><div><a href="index.html">Home</a><a href="ai.html">AI Detection</a><a href="dashboard.html" class="active">Dashboard</a><a href="weather.html">Weather & Risk</a><a href="about.html">About</a><a href="team.html">Team</a><a href="contact.html">Contact</a></div></nav></header>
+<section class="dashboard-page">
+<h1>📊 Farmer Dashboard</h1>
+<p>Every number below is computed from your own scans and live weather, stored on this device. Nothing is hard-coded.</p>
+<div class="dashboard-container" style="grid-template-columns:repeat(4,1fr)">
+<div class="dashboard-card"><h3>🌱 Crop Health Score</h3><div class="number" id="healthScore">--</div><p id="healthNote">Run a scan to calculate</p></div>
+<div class="dashboard-card"><h3>📷 Total Scans</h3><div class="number" id="scanCount">0</div><p>Saved on this device</p></div>
+<div class="dashboard-card"><h3>🦠 Diseases Found</h3><div class="number" id="diseaseCount">0</div><p>Across all scans</p></div>
+<div class="dashboard-card"><h3>🌦 Disease Weather Risk</h3><div class="number" id="riskLevel">--</div><p id="riskNote">Load weather below</p></div>
+</div>
+
+<div class="dash-block"><h2>🌦 Local weather</h2>
+<div class="weather-section" style="padding:0">
+<div class="weather-actions"><span id="weatherStatus">Weather is not connected to a location yet.</span><span><select id="citySelect"></select> <button type="button" id="weatherButton">Use my location</button></span></div>
+<div class="weather-card"><h2 id="temperature">--</h2><h3>Temperature</h3><p id="condition">Current conditions</p></div>
+<div class="weather-card"><h2 id="humidity">--</h2><h3>Humidity</h3><p>Relative humidity</p></div>
+<div class="weather-card"><h2 id="rain">--</h2><h3>Precipitation</h3><p id="irrigationAdvice">Irrigation advice appears here</p></div>
+</div></div>
+
+<div class="dash-block"><h2>🚨 Smart alerts</h2><div class="alerts-container" id="alertList"></div></div>
+
+<div class="dash-block chart-box"><h2>📈 Disease frequency</h2><div id="diseaseChart"></div></div>
+
+<section class="dashboard-history"><div class="history-heading"><div><span class="badge">FIELD ACTIVITY</span><h2>Recent crop scans</h2><p>Latest AI results stored in this browser.</p></div><a class="secondary-btn" href="ai.html">Run a new scan</a></div>
+<div id="dashboardHistory" class="scan-history"></div></section>
+
+<div class="dash-block farmer-card" style="display:block"><h2 style="font-size:22px;margin-bottom:14px">👨‍🌾 My farm profile</h2>
+<form id="profileForm" class="profile-form">
+<label>Name<input name="name" placeholder="Your name" maxlength="40"></label>
+<label>Main crop<select name="crop"><option>Wheat</option><option>Rice</option><option>Corn</option><option>Potato</option></select></label>
+<label>Field size (acres)<input name="acres" type="number" min="0" step="0.1"></label>
+<label>Village / district<input name="place" placeholder="e.g. Pune" maxlength="40"></label>
+<button type="submit">Save profile</button></form><p class="section-note" id="profileSaved"></p></div>
+</section>
+<footer><p>© 2026 AgriVision AI | Smart Agriculture Solution</p></footer>
+<script src="js/script.js"></script>
+<script src="js/chat.js"></script>
+</body></html>

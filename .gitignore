@@ -1,0 +1,17 @@
+# Node
+node_modules/
+build/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Local configuration and test artifacts
+.env
+.pytest_cache/
+*.log

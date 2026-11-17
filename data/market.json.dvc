@@ -1,0 +1,5 @@
+outs:
+- md5: 5cd21e342f150d6db7a9cb1bfcb6e771
+  size: 445
+  hash: md5
+  path: market.json

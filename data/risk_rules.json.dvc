@@ -1,0 +1,5 @@
+outs:
+- md5: cd7eb5a177515809b5bfa846e10a5abf
+  size: 1568
+  hash: md5
+  path: risk_rules.json

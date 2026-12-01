@@ -45,19 +45,19 @@ stages:
       hash: md5
       md5: ee68347d03b854a3a3baba3701a00c3c
       size: 7638
-    - path: 
+    - path:
         data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261130_054401
       hash: md5
       md5: 1df1279b28fd439dfeab50a461fe7c38.dir
       size: 11388601
       nfiles: 10
-    - path: 
+    - path:
         data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/best_model_bundle
       hash: md5
       md5: b2c4230c7fd8bf12feacf5bc3a64fbd8.dir
       size: 11272383
       nfiles: 3
-    - path: 
+    - path:
         data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/evaluation_report.json
       hash: md5
       md5: e532db3a60e73498e12708c67dbf9392
@@ -114,7 +114,7 @@ stages:
       hash: md5
       md5: ee68347d03b854a3a3baba3701a00c3c
       size: 7638
-    - path: 
+    - path:
         data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261130_054401
       hash: md5
       md5: 1df1279b28fd439dfeab50a461fe7c38.dir
@@ -124,13 +124,13 @@ stages:
       hash: md5
       md5: 58ecf0d7c2e0ef964fc63d105aa836ec
       size: 4560659
-    - path: 
+    - path:
         data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/best_model_bundle
       hash: md5
       md5: b2c4230c7fd8bf12feacf5bc3a64fbd8.dir
       size: 11272383
       nfiles: 3
-    - path: 
+    - path:
         data/datasets/agri_vision_20k/unified_disease_proposal/image_manifest.csv
       hash: md5
       md5: 7c6d94006fa27e4f109619eff9a50183

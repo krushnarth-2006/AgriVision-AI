@@ -92,4 +92,3 @@ def test_dynamic_diagnosis_labels_and_weather_messages_are_localized():
     for language in ("mr", "hi"):
         messages = load_locale(language)
         assert {value for value in required if value not in messages} == set()
-

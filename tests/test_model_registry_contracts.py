@@ -264,4 +264,3 @@ def test_identifier_registry_uses_plant_classes_only():
             plant_classes=classes, disease_classes=["disease.wheat.brown_rust_leaf_rust"],
             class_mapping_digest=model_registry.class_mapping_digest(classes),
         ))
-

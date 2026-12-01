@@ -2,6 +2,8 @@
 
 ## AI-Powered Crop Disease Detection & Smart Farming Assistant
 
+**Current model status:** no model is currently marked AI-approved. Catalogue membership does not imply model support.
+
 <p align="center">
   <b>Empowering Indian Farmers with Artificial Intelligence 🌱🤖</b>
 </p>
@@ -90,21 +92,36 @@ The platform transforms complex AI into a practical solution that farmers can us
 
 # 🧠 Artificial Intelligence Model
 
-AgriVision AI uses a Vision Transformer (ViT) image classification model for crop disease detection.
+AgriVision AI keeps a 17-plant catalogue and a hybrid model-routing architecture. Disease prediction is available only for an approved specialist model; no model is currently marked AI-approved.
 
 | Component    | Details                             |
 | ------------ | ----------------------------------- |
 | Model        | wambugu71/crop_leaf_diseases_vit    |
 | Architecture | Vision Transformer (ViT)            |
 | Framework    | Hugging Face Transformers + PyTorch |
-| Task         | Crop Leaf Disease Classification    |
+| Task         | Legacy checkpoint reference; mapping unverified |
 
-### Supported Crops
+### Active Plant Catalogue (17)
 
-* 🌾 Wheat
-* 🌽 Corn
-* 🥔 Potato
-* 🍚 Rice
+* Apple
+* Maize (Corn)
+* Soybean
+* Potato
+* Tomato
+* Grapes
+* Citrus
+* Wheat
+* Sorghum
+* Groundnut
+* Blueberry
+* Cherry
+* Peach
+* Bell Pepper
+* Raspberry
+* Squash
+* Strawberry
+
+Catalogue membership is not a claim of AI support. The strict router requires an approved model and validated checkpoint for a plant.
 
 ---
 
@@ -245,6 +262,8 @@ By combining Computer Vision, Vision Transformer technology, and a farmer-centri
 
 ## Run it
 
+For the current Candidate-2 + unified disease local demo and MLOps walkthrough, follow [PROJECT_RUN_GUIDE.md](PROJECT_RUN_GUIDE.md). The older commands below describe the legacy demo only.
+
 ```bash
 pip install -r backend/requirements.txt
 python -m uvicorn app:app --app-dir backend --port 8000        # real ViT model (downloads on first run)
@@ -265,7 +284,7 @@ On Windows PowerShell set demo mode with `$env:AGRIVISION_DEMO="1"` before start
 | `GET /health` | Model status |
 
 ### Honest limitations
-Market prices in `data/market.json` are sample values (clearly labelled in the UI). The model covers wheat, corn, potato and rice only, and predictions are a screening aid to be confirmed by an agriculture expert.
+Market prices in `data/market.json` are sample values (clearly labelled in the UI). The active plant catalogue contains exactly 17 plants. The legacy model registry entry includes Rice, remains a candidate with unverified class mapping, and requires revalidation; it is not an approved specialist for routing.
 
 ---
 

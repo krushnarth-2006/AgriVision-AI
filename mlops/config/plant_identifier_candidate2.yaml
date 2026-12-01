@@ -1,0 +1,38 @@
+dataset:
+  directory: data/datasets/agri_vision_20k/plant_identification
+  train_split: train.csv
+  validation_split: validation.csv
+  test_split: test.csv
+  expected_train_images: 37999
+  expected_validation_images: 8143
+  expected_test_images: 8142
+  class_mapping: class_mapping.json
+training:
+  seed: 20261130
+  image_size: 128
+  batch_size: 32
+  num_workers: 0
+  cpu_threads: 6
+  min_epochs: 25
+  max_epochs: 30
+  early_stopping_patience: 4
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  class_weight_exponent: 0.5
+  label_smoothing: 0.02
+  augmentation:
+    horizontal_flip_probability: 0.5
+    vertical_flip_probability: 0.25
+    rotation_degrees: 15
+    photometric_probability: 0.4
+    brightness_contrast_color_range: [0.9, 1.1]
+  architecture: AgriVisionPlantResNet18Small-128-v2
+  implementation: transformers.ResNetForImageClassification
+  initialization: random_from_scratch
+  pretrained_weights: false
+mlflow:
+  experiment_name: AgriVision_AI_Plant_Identification
+  tracking_uri: sqlite:///mlflow.db
+registry:
+  model_id: shared.plant.identifier.plantvillage14
+  model_version: candidate-2

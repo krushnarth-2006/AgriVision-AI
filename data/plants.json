@@ -1,0 +1,237 @@
+{
+  "taxonomy_version": "1.2.0",
+  "groups": {
+    "cereals": "Cereals",
+    "pulses": "Pulses",
+    "commercial_oilseed": "Commercial and oilseed crops",
+    "vegetables": "Vegetables",
+    "fruits": "Fruits"
+  },
+  "plants": [
+    {
+      "plant_id": "plant.apple",
+      "display_name": "Apple",
+      "group_id": "fruits",
+      "aliases": [],
+      "scientific_name": "Malus domestica",
+      "taxonomy_version": "1.2.0",
+      "support_status": "catalog_only",
+      "project_scope": "active",
+      "dataset_verification_status": "verified"
+    },
+    {
+      "plant_id": "plant.maize",
+      "display_name": "Maize",
+      "group_id": "cereals",
+      "aliases": [
+        "corn"
+      ],
+      "scientific_name": "Zea mays",
+      "taxonomy_version": "1.2.0",
+      "support_status": "knowledge_only",
+      "project_scope": "active",
+      "dataset_verification_status": "verified"
+    },
+    {
+      "plant_id": "plant.soybean",
+      "display_name": "Soybean",
+      "group_id": "pulses",
+      "aliases": [
+        "soya"
+      ],
+      "scientific_name": "Glycine max",
+      "taxonomy_version": "1.2.0",
+      "support_status": "catalog_only",
+      "project_scope": "active",
+      "dataset_verification_status": "verified"
+    },
+    {
+      "plant_id": "plant.potato",
+      "display_name": "Potato",
+      "group_id": "vegetables",
+      "aliases": [
+        "aloo"
+      ],
+      "scientific_name": "Solanum tuberosum",
+      "taxonomy_version": "1.2.0",
+      "support_status": "knowledge_only",
+      "project_scope": "active",
+      "dataset_verification_status": "verified"
+    },
+    {
+      "plant_id": "plant.tomato",
+      "display_name": "Tomato",
+      "group_id": "vegetables",
+      "aliases": [
+        "tamatar"
+      ],
+      "scientific_name": "Solanum lycopersicum",
+      "taxonomy_version": "1.2.0",
+      "support_status": "catalog_only",
+      "project_scope": "active",
+      "dataset_verification_status": "verified"
+    },
+    {
+      "plant_id": "plant.grape",
+      "display_name": "Grapes",
+      "group_id": "fruits",
+      "aliases": [
+        "grape"
+      ],
+      "scientific_name": "Vitis vinifera",
+      "taxonomy_version": "1.2.0",
+      "support_status": "catalog_only",
+      "project_scope": "active",
+      "dataset_verification_status": "verified"
+    },
+    {
+      "plant_id": "plant.citrus",
+      "display_name": "Citrus",
+      "group_id": "fruits",
+      "aliases": [],
+      "scientific_name": null,
+      "taxonomy_version": "1.2.0",
+      "support_status": "catalog_only",
+      "project_scope": "active",
+      "dataset_verification_status": "verified"
+    },
+    {
+      "plant_id": "plant.wheat",
+      "display_name": "Wheat",
+      "group_id": "cereals",
+      "aliases": [
+        "gehun"
+      ],
+      "scientific_name": "Triticum aestivum",
+      "taxonomy_version": "1.2.0",
+      "support_status": "knowledge_only",
+      "project_scope": "active",
+      "dataset_verification_status": "not_verified"
+    },
+    {
+      "plant_id": "plant.sorghum",
+      "display_name": "Sorghum",
+      "group_id": "cereals",
+      "aliases": [
+        "jowar"
+      ],
+      "scientific_name": "Sorghum bicolor",
+      "taxonomy_version": "1.2.0",
+      "support_status": "catalog_only",
+      "project_scope": "active",
+      "dataset_verification_status": "not_verified"
+    },
+    {
+      "plant_id": "plant.groundnut",
+      "display_name": "Groundnut",
+      "group_id": "commercial_oilseed",
+      "aliases": [
+        "peanut"
+      ],
+      "scientific_name": "Arachis hypogaea",
+      "taxonomy_version": "1.2.0",
+      "support_status": "catalog_only",
+      "project_scope": "active",
+      "dataset_verification_status": "pending_verification"
+    },
+    {
+      "plant_id": "plant.blueberry",
+      "display_name": "Blueberry",
+      "group_id": "fruits",
+      "aliases": [],
+      "scientific_name": null,
+      "taxonomy_version": "1.2.0",
+      "support_status": "catalog_only",
+      "project_scope": "active",
+      "dataset_verification_status": "verified"
+    },
+    {
+      "plant_id": "plant.cherry",
+      "display_name": "Cherry",
+      "group_id": "fruits",
+      "aliases": [],
+      "scientific_name": null,
+      "taxonomy_version": "1.2.0",
+      "support_status": "catalog_only",
+      "project_scope": "active",
+      "dataset_verification_status": "verified"
+    },
+    {
+      "plant_id": "plant.peach",
+      "display_name": "Peach",
+      "group_id": "fruits",
+      "aliases": [],
+      "scientific_name": "Prunus persica",
+      "taxonomy_version": "1.2.0",
+      "support_status": "catalog_only",
+      "project_scope": "active",
+      "dataset_verification_status": "verified"
+    },
+    {
+      "plant_id": "plant.bell_pepper",
+      "display_name": "Bell Pepper",
+      "group_id": "vegetables",
+      "aliases": [
+        "sweet pepper",
+        "capsicum"
+      ],
+      "scientific_name": "Capsicum annuum",
+      "taxonomy_version": "1.2.0",
+      "support_status": "catalog_only",
+      "project_scope": "active",
+      "dataset_verification_status": "verified"
+    },
+    {
+      "plant_id": "plant.raspberry",
+      "display_name": "Raspberry",
+      "group_id": "fruits",
+      "aliases": [],
+      "scientific_name": null,
+      "taxonomy_version": "1.2.0",
+      "support_status": "catalog_only",
+      "project_scope": "active",
+      "dataset_verification_status": "verified"
+    },
+    {
+      "plant_id": "plant.squash",
+      "display_name": "Squash",
+      "group_id": "vegetables",
+      "aliases": [],
+      "scientific_name": null,
+      "taxonomy_version": "1.2.0",
+      "support_status": "catalog_only",
+      "project_scope": "active",
+      "dataset_verification_status": "verified"
+    },
+    {
+      "plant_id": "plant.strawberry",
+      "display_name": "Strawberry",
+      "group_id": "fruits",
+      "aliases": [],
+      "scientific_name": "Fragaria ? ananassa",
+      "taxonomy_version": "1.2.0",
+      "support_status": "catalog_only",
+      "project_scope": "active",
+      "dataset_verification_status": "verified"
+    }
+  ],
+  "selected_plant_ids": [
+    "plant.apple",
+    "plant.maize",
+    "plant.soybean",
+    "plant.potato",
+    "plant.tomato",
+    "plant.grape",
+    "plant.citrus",
+    "plant.wheat",
+    "plant.sorghum",
+    "plant.groundnut",
+    "plant.blueberry",
+    "plant.cherry",
+    "plant.peach",
+    "plant.bell_pepper",
+    "plant.raspberry",
+    "plant.squash",
+    "plant.strawberry"
+  ]
+}

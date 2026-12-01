@@ -1,0 +1,6 @@
+{
+  "disease_test_accuracy": 0.9867132867132867,
+  "disease_test_macro_f1": 0.9822811063764527,
+  "plant_test_accuracy": 0.9955784819454679,
+  "plant_test_macro_f1": 0.9948108259312216
+}

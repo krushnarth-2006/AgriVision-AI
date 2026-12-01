@@ -1,0 +1,39 @@
+# Reproducible first candidate configuration for the 9-plant grouped manifest.
+dataset:
+  manifest: data/datasets/agri_vision_20k/unified_disease_proposal/image_manifest.csv
+  taxonomy: data/datasets/agri_vision_20k/unified_disease_proposal/taxonomy_proposal.csv
+  source_index: data/datasets/agri_vision_20k/processed/image_index.csv
+  source_revision: 9e97599868962bd0079b8db4b7f1efa9185fa1e7
+  expected_splits:
+    train: 26714
+    validation: 5728
+    test: 5720
+  excluded_quarantine_rows: 149
+  excluded_pest_rows: 1676
+  expected_classes: 32
+training:
+  seed: 20261129
+  image_size: 128
+  batch_size: 32
+  min_epochs_before_early_stopping: 30
+  max_epochs: 40
+  early_stopping_patience: 3
+  cpu_threads: 6
+  num_workers: 0
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  optimizer: AdamW
+  loss: square-root inverse-frequency weighted cross entropy
+  augmentation: horizontal_flip+vertical_flip+rotation_15deg+brightness_contrast_color_jitter
+  pretrained_weights: false
+model:
+  architecture: AgriVisionUnifiedResNet18Small
+  implementation: transformers.ResNetForImageClassification
+  initialization: random_from_scratch
+  embedding_size: 32
+  hidden_sizes: [32, 64, 128, 256]
+  depths: [2, 2, 2, 2]
+  layer_type: basic
+mlflow:
+  experiment_name: agrivision-unified-disease-candidates
+  tracking_uri: sqlite:///mlflow.db

@@ -9,3 +9,5 @@ numpy
 requests
 httpx
 pytest
+mlflow==3.18.0
+pyyaml

@@ -1,0 +1,69 @@
+stages:
+
+  # Existing 14-class plant identifier workflow. These stages only validate
+  # and version existing files; they do not run training or inference.
+  validate_plant_identification_dataset:
+    cmd: python -m mlops.datasets.validate_plant_identification
+    deps:
+      - data/datasets/agri_vision_20k/plant_identification
+      - data/datasets/agri_vision_20k/processed
+      - data/datasets/agri_vision_20k/raw/plantvillage/data.zip
+      - data/plants.json
+      - mlops/datasets/validate_plant_identification.py
+    outs:
+      - mlops/verification/plant_identification_dataset_validation.json
+
+  # Read-only integrity checks for the selected plant and disease candidates.
+  # This stage does not train, infer over production data, or transition status.
+  verify_selected_model_lifecycle:
+    cmd: python -m mlops.verification.verify_selected_models
+    deps:
+      - backend/model_registry.py
+      - backend/plant_taxonomy.py
+      - backend/disease_taxonomy.py
+      - mlops/config/mlflow_config.py
+      - mlops/verification/verify_selected_models.py
+      - data/model_registry.json
+      - data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261130_054401
+      - data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/best_model_bundle
+      - data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/evaluation_report.json
+    metrics:
+      - mlops/verification/selected_model_metrics.json:
+          cache: false
+    outs:
+      - mlops/verification/selected_model_verification.json:
+          cache: false
+
+  # Deterministic, validation-only image-feature and prediction references for
+  # drift reports. It performs inference only; it never writes production logs.
+  build_validation_drift_reference:
+    cmd: python -m mlops.monitoring.build_reference
+    deps:
+      - backend/model_registry.py
+      - backend/plant_identifier.py
+      - backend/model_router.py
+      - backend/drift_monitoring.py
+      - backend/model_contracts.py
+      - backend/plant_taxonomy.py
+      - backend/disease_taxonomy.py
+      - mlops/monitoring/build_reference.py
+      - mlops/config/monitoring.yaml
+      - data/model_registry.json
+      - data/datasets/agri_vision_20k/plant_identification/validation.csv
+      - data/datasets/agri_vision_20k/unified_disease_proposal/image_manifest.csv
+      - data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261130_054401
+      - data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/best_model_bundle
+    outs:
+      - mlops/monitoring/selected_models_validation_reference.json
+
+  # Gate inspection is safe to reproduce; training is never an implicit DVC
+  # action and requires a future versioned trainer plus explicit authorization.
+  retraining_safety_plan:
+    cmd: python -m mlops.retraining.workflow
+    deps:
+      - backend/model_registry.py
+      - mlops/retraining/workflow.py
+      - data/model_registry.json
+    outs:
+      - mlops/retraining/retraining_plan.json:
+          cache: false

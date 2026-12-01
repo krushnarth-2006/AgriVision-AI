@@ -3,6 +3,9 @@ import json
 import re
 from pathlib import Path
 
+from plant_taxonomy import resolve_plant_id
+from disease_taxonomy import resolve_label_id
+
 RULES_PATH = Path(__file__).resolve().parent.parent / "data" / "risk_rules.json"
 
 # key -> crop, name, severity (0 none .. 3 high), symptoms, treatment, organic, prevention, Hindi name/treatment
@@ -10,8 +13,14 @@ K = {}
 
 
 def _add(key, crop, name, sev, symptoms, treatment, organic, prevention, name_hi, treatment_hi):
+    rejection = key == "invalid"
+    plant_id = None if rejection else resolve_plant_id(crop)
+    label_type = "image_rejection" if rejection else "healthy" if sev == 0 else "disease"
     K[key] = dict(crop=crop, name=name, severity=sev, symptoms=symptoms, treatment=treatment,
-                  organic=organic, prevention=prevention, name_hi=name_hi, treatment_hi=treatment_hi)
+                  organic=organic, prevention=prevention, name_hi=name_hi, treatment_hi=treatment_hi,
+                  plant_id=plant_id, label_type=label_type,
+                  label_id=resolve_label_id(plant_id, name, label_type) if plant_id else None,
+                  outcome_type="image_rejection" if rejection else "classification")
 
 
 _add("wheatbrownrust", "Wheat", "Brown Rust (Leaf Rust)", 2,
@@ -123,6 +132,8 @@ def normalize(label):
 def lookup(label):
     """Return knowledge for a model label; falls back to a generic entry."""
     key = normalize(label)
+    if key == normalize("Not a crop leaf"):
+        key = "invalid"
     info = K.get(key)
     if info:
         out = dict(info, known=True)
@@ -131,7 +142,10 @@ def lookup(label):
         healthy = "healthy" in label.lower()
         out = dict(crop=crop if rest else "Unknown", name=(rest or label).replace("_", " "), severity=0 if healthy else 2,
                    symptoms="", treatment="Consult a local agriculture expert for a confirmed diagnosis.",
-                   organic="", prevention="", name_hi=label, treatment_hi="स्थानीय कृषि विशेषज्ञ से सलाह लें।", known=False)
+                   organic="", prevention="", name_hi=label, treatment_hi="स्थानीय कृषि विशेषज्ञ से सलाह लें।", known=False,
+                   plant_id=resolve_plant_id(crop), label_type="healthy" if healthy else "disease",
+                   outcome_type="classification")
+        out["label_id"] = resolve_label_id(out["plant_id"], out["name"], out["label_type"]) if out["plant_id"] else None
     out["fertilizer"] = FERTILIZER.get(key, "")
     out["fertilizer_hi"] = FERTILIZER_HI.get(key, "")
     return out

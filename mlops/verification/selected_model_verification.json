@@ -1,0 +1,195 @@
+{
+  "report_type": "selected_model_lifecycle_integrity",
+  "status": "passed",
+  "registry_transitions_performed": false,
+  "training_performed": false,
+  "models": [
+    {
+      "model_id": "shared.plant.identifier.plantvillage14",
+      "model_version": "candidate-2",
+      "task_type": "plant_identification",
+      "approval_status": "candidate",
+      "checkpoint": "data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261130_054401/best_model.pt",
+      "checkpoint_sha256": "b8e33607870ed277a79583c78c4c1ef0490377c70b13e23c6628510777d59a4c",
+      "class_count": 14,
+      "class_mapping_digest": "a06bed2cc8073c3513fc41614fab5c603035a38c9cda5f133f3fde88a3daee7f",
+      "taxonomy_version": "1.2.0",
+      "evaluation_report": "data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261130_054401/evaluation_report.json",
+      "evaluation_images": 8142,
+      "preprocessing": {
+        "resize": [
+          128,
+          128
+        ],
+        "color": "RGB",
+        "resample": "bilinear",
+        "scale": "1/255",
+        "normalize": "ImageNet",
+        "tensor": "NCHW float32"
+      },
+      "mlflow": {
+        "run_id": "18652d10940c4b79beb0fba2fd2ec4fc",
+        "status": "FINISHED",
+        "experiment_id": "1",
+        "run_name": "plant_identifier_candidate2_run_20261130_054401",
+        "tags": {
+          "mlflow.user": "Krushnarth",
+          "mlflow.source.name": "E:\\AgriVision-AI-v2 (2)\\AgriVision-AI-v2\\AgriVision-AI-main\\mlops\\training\\train_plant_identifier_candidate2.py",
+          "mlflow.source.type": "LOCAL",
+          "mlflow.source.git.commit": "6afefc9129650ba3f937c13c61d070a9f271b24e",
+          "mlflow.source.git.branch": "master",
+          "task": "plant_identification",
+          "model_status": "candidate",
+          "data_origin": "real_dataset",
+          "model_version": "candidate-2",
+          "mlflow.runName": "plant_identifier_candidate2_run_20261130_054401"
+        },
+        "params": {
+          "architecture": "AgriVisionPlantResNet18Small-128-v2",
+          "initialization": "random_from_scratch",
+          "pretrained_weights": "False",
+          "seed": "20261130",
+          "input_size": "128",
+          "batch_size": "32",
+          "min_epochs": "25",
+          "max_epochs": "30",
+          "early_stopping_patience": "4",
+          "optimizer": "AdamW",
+          "loss": "sqrt_inverse_frequency_weighted_cross_entropy_label_smoothing_0.02",
+          "dataset_version": "PlantVillage-color-9e97599868962bd0079b8db4b7f1efa9185fa1e7-seed-20261129-v1",
+          "taxonomy_version": "1.2.0",
+          "train_images": "37999",
+          "validation_images": "8143",
+          "test_images": "8142",
+          "validation_selection_metric": "macro_f1",
+          "temperature_fit_split": "validation"
+        },
+        "metrics": {
+          "validation_accuracy": 0.9960702443816775,
+          "validation_macro_precision": 0.9939626502309018,
+          "validation_macro_recall": 0.9954197414830703,
+          "validation_macro_f1": 0.994680532890403,
+          "validation_ece_15_bins": 0.0017352860206382623,
+          "validation_multiclass_brier_score": 0.0070390840992331505,
+          "validation_nll": 0.017350753769278526,
+          "test_accuracy": 0.9955784819454679,
+          "test_macro_precision": 0.9939596760548731,
+          "test_macro_recall": 0.9956769446862239,
+          "test_macro_f1": 0.9948108259312216,
+          "test_ece_15_bins": 0.0013383252999612824,
+          "test_multiclass_brier_score": 0.006761169992387295,
+          "test_nll": 0.01696825586259365,
+          "best_epoch": 29.0,
+          "training_seconds": 9765.331093400004
+        },
+        "artifacts": [
+          "candidate2/best_model.pt",
+          "candidate2/class_mapping.json",
+          "candidate2/confusion_matrix.csv",
+          "candidate2/evaluation_report.json",
+          "candidate2/final_verified/confusion_matrix_comparison.csv",
+          "candidate2/final_verified/evaluation_report.json",
+          "candidate2/final_verified/plant_identification_candidate2_report.md",
+          "candidate2/final_verified/run_summary.json",
+          "candidate2/selection.json",
+          "candidate2/training_config.json",
+          "candidate2/training_history.csv",
+          "candidate2/validation_report.json"
+        ]
+      },
+      "currently_routable": false
+    },
+    {
+      "model_id": "shared.disease.unified.plantvillage9",
+      "model_version": "candidate-20261129T233923Z",
+      "task_type": "unified_disease_classification",
+      "approval_status": "candidate",
+      "checkpoint": "data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/best_model_bundle/model.safetensors",
+      "checkpoint_sha256": "0cef28cad387aefcbd2455de26ed78a439b9da59efd2c2f5700265ec6ed2c787",
+      "class_count": 32,
+      "class_mapping_digest": "bd0432e857e77f0623608be5daaa083e4176680efe32fbed0aac9ed036b8d503",
+      "taxonomy_version": "1.2.0",
+      "evaluation_report": "data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/evaluation_report.json",
+      "evaluation_images": 5720,
+      "preprocessing": {
+        "config": "data\\datasets\\agri_vision_20k\\unified_disease_model_artifacts\\run_20261129_214703\\best_model_bundle\\preprocessor_config.json",
+        "resize": [
+          128,
+          128
+        ],
+        "color": "RGB",
+        "normalization": "ImageNet verified"
+      },
+      "mlflow": {
+        "run_id": "7d559c603c9a473c903125597a80063a",
+        "status": "FINISHED",
+        "experiment_id": "2",
+        "run_name": "unified_disease_candidate-20261129T233923Z",
+        "tags": {
+          "mlflow.user": "Krushnarth",
+          "mlflow.source.name": "E:\\AgriVision-AI-v2 (2)\\AgriVision-AI-v2\\AgriVision-AI-main\\mlops\\training\\train_unified_disease.py",
+          "mlflow.source.type": "LOCAL",
+          "mlflow.source.git.commit": "6afefc9129650ba3f937c13c61d070a9f271b24e",
+          "mlflow.source.git.branch": "master",
+          "task_type": "unified_disease_classification",
+          "model_status": "candidate",
+          "data_origin": "real_dataset",
+          "pretrained_weights": "false",
+          "mlflow.runName": "unified_disease_candidate-20261129T233923Z"
+        },
+        "params": {
+          "architecture": "AgriVisionUnifiedResNet18Small",
+          "pretrained_weights": "False",
+          "seed": "20261129",
+          "image_size": "128",
+          "batch_size": "32",
+          "max_epochs": "40",
+          "early_stopping_patience": "3",
+          "optimizer": "AdamW",
+          "learning_rate": "0.0005",
+          "loss": "square-root inverse-frequency weighted cross entropy",
+          "manifest_sha256": "c6fb4f1c83b7d1593e55c6cd53344c3f1f171eedd465f41a34382771356a1f1c",
+          "taxonomy_version": "1.2.0",
+          "num_classes": "32",
+          "train_images": "26714",
+          "validation_images": "5728",
+          "test_images": "5720",
+          "device": "cpu",
+          "torch_version": "2.15.0+cpu"
+        },
+        "metrics": {
+          "validation_best_accuracy": 0.9869064245810056,
+          "validation_best_macro_precision": 0.9837546717172916,
+          "validation_best_macro_recall": 0.9850927887865305,
+          "validation_best_macro_f1": 0.9842172577290166,
+          "validation_best_loss": 0.044546071181999984,
+          "test_accuracy": 0.9867132867132867,
+          "test_macro_precision": 0.9809253282814749,
+          "test_macro_recall": 0.9838992563446534,
+          "test_macro_f1": 0.9822811063764527,
+          "test_loss": 0.04126165159089593,
+          "best_epoch": 32.0,
+          "training_seconds": 7120.364385599998
+        },
+        "artifacts": [
+          "candidate/best_validation_metrics.json",
+          "candidate/class_mapping.json",
+          "candidate/confusion_matrix.csv",
+          "candidate/dataset_validation_report.json",
+          "candidate/evaluation_report.json",
+          "candidate/loss_curves.svg",
+          "candidate/model.safetensors",
+          "candidate/training_config.yaml",
+          "candidate/training_history.csv"
+        ]
+      },
+      "currently_routable": false
+    }
+  ],
+  "metrics": {
+    "plant_test_accuracy": 0.9955784819454679,
+    "plant_test_macro_f1": 0.9948108259312216,
+    "disease_test_accuracy": 0.9867132867132867,
+    "disease_test_macro_f1": 0.9822811063764527
+  }
+}

@@ -1,0 +1,7 @@
+name: agrivision-ai
+
+python_env: mlops/config/python_env.yaml
+
+entry_points:
+  retraining_safety_plan:
+    command: "python -m mlops.retraining.workflow"

@@ -1,191 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>AI Disease Detection | AgriVision AI</title>
-
-    <link rel="stylesheet" href="css/style.css">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123D2A">
+  <meta name="description" content="Identify a plant and check supported leaf health classes from one image.">
+  <title>Plant &amp; Leaf Health Identification | AgriVision AI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/agritech.css?v=i18n-4">
 </head>
-
-
 <body>
+  <header><nav aria-label="Main navigation">
+    <a class="brand-home" href="index.html" aria-label="AgriVision AI home"><h2 class="logo"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-8 0-14 4-14 11a5 5 0 0 0 5 5c7 0 9-8 9-16Z"/><path d="M4 21c2-5 6-8 12-11"/></svg></span>AgriVision AI</h2></a>
+    <div><a href="index.html">Home</a><a href="ai.html" class="active">AI Detection</a><a href="dashboard.html">Dashboard</a><a href="weather.html">Weather &amp; Risk</a><a href="about.html">About</a></div>
+  </nav></header>
 
-
-    <header><nav><h2 class="logo">🌱 AgriVision AI</h2><div><a href="index.html">Home</a><a href="ai.html" class="active">AI Detection</a><a href="dashboard.html">Dashboard</a><a href="weather.html">Weather & Risk</a><a href="about.html">About</a><a href="team.html">Team</a><a href="contact.html">Contact</a></div></nav></header>
-
-
-
+  <main>
     <section class="ai-section">
+      <div class="ai-container">
+        <div class="ai-content">
+          <span class="eyebrow">Leaf image scanner</span>
+          <h1>Identify the plant and check its leaf health.</h1>
+          <p>One clear leaf image runs through the 14-class plant candidate and checks disease coverage for the nine supported plants.</p>
+          <div class="upload-box">
+            <div class="backend-status" id="backendStatus" role="status"><span class="status-dot"></span><span>Checking AI service...</span></div>
+            <div class="status-pill">Plant and disease models remain candidates</div>
 
-
-        <div class="ai-container">
-
-
-            <div class="ai-content">
-
-
-                <span class="badge">🤖 AI Powered Agriculture</span>
-
-
-                <h1>
-                    Smart Crop Disease Detection
-                </h1>
-
-
-                <p>
-                    Upload your crop leaf image and our AI model will analyze plant health,
-                    identify diseases and provide treatment recommendations.
-                </p>
-
-
-
-                <div class="upload-box">
-                    <div class="backend-status" id="backendStatus" role="status"><span class="status-dot"></span><span>Checking AI service...</span></div>
-
-
-                    <h3>
-                        📷 Upload Crop Image
-                    </h3>
-
-
-                    <label class="drop-zone" id="dropZone" for="cropImage"><span class="drop-icon">📷</span><strong>Drop a leaf image here</strong><span>or click to browse | JPG, PNG, WEBP | max 10 MB</span></label>
-                    <input type="file" id="cropImage" accept="image/jpeg,image/png,image/webp" capture="environment" aria-label="Choose a crop leaf image">
-
-
-                    <img id="previewImage" style="display:none; width:260px; border-radius:20px; margin-top:20px;">
-
-
-
-                    <button id="scanBtn" disabled>
-                        🔍 Analyze Crop
-                    </button>
-
-
-                </div>
-
-
-            </div>
-
-
-
-
-
-            <div class="scanner-card">
-
-
-                <div class="scan-circle">
-
-                    🌱
-
-                </div>
-
-
-                <h2>
-                    AI Analysis
-                </h2>
-
-
-                <p>
-                    Scanning crop patterns...
-                </p>
-
-
-                <div class="progress">
-
-                    <div></div>
-
-                </div>
-
-
-                <div class="scan-info">
-
-                    <span>🧠 Vision Transformer (ViT) model</span><span>📊 Top-3 predictions with severity</span><span>🌐 English + हिन्दी advice</span>
-
-                    <span>⚡ Fast Prediction</span>
-
-                </div>
-
-
-            </div>
-
-
-
+            <label class="drop-zone" id="dropZone" for="cropImage">
+              <span class="drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span>
+              <strong>Drop a leaf image here or browse</strong><span>JPG, PNG or WEBP · Maximum 10 MB</span>
+            </label>
+            <input type="file" id="cropImage" accept="image/jpeg,image/png,image/webp" capture="environment" aria-label="Choose a crop leaf image">
+            <img id="previewImage" alt="Preview of the selected leaf image" style="display:none; width:100%; max-height:290px; border-radius:13px; margin-top:16px;">
+            <button id="scanBtn" type="button" disabled>Analyze leaf</button>
+          </div>
         </div>
 
-
+        <aside class="scanner-card" aria-label="Plant identification model information">
+          <div>
+            <span class="status-pill">14 plant classes</span>
+            <h2>One upload, two model checks.</h2>
+            <p id="scannerMessage">PlantVillage candidate models identify the plant and disease class where coverage exists. Candidate disease inference is local-demo-only and disabled unless explicitly configured by the server operator.</p>
+            <div class="progress" id="scanProgress" hidden aria-hidden="true"><div></div></div>
+            <div class="scan-info"><span>Both models remain candidates and require authorized approval before production diagnosis.</span><span>Wheat, Sorghum and Groundnut are outside the plant model's classes.</span><span>Disease coverage is limited to nine plants; unsupported results are stated clearly.</span></div>
+          </div>
+        </aside>
+      </div>
     </section>
 
-
-
-
-
-    <section class="prediction">
-
-
-        <h1>
-            🌿 Disease Prediction Result
-        </h1>
-
-
-
-        <div class="result-card" id="result">
-
-
-            <h2>
-                Upload an image to start AI analysis
-            </h2>
-
-
-            <p>
-                Your crop health report will appear here.
-            </p>
-
-
-            <div class="confidence-box">
-
-                <span>🎯 Confidence Score</span>
-
-                <h3>
-                    --
-                </h3>
-
-            </div>
-
-
-            <div class="treatment-box" id="treatment">
-                🌱 Treatment recommendation will appear here.
-            </div>
-
-
-        </div>
-
-
+    <section class="prediction" aria-labelledby="result-title">
+      <h1 id="result-title">Identification result</h1>
+      <div class="result-card" id="result" aria-live="polite" aria-busy="false">
+        <h2>Upload a leaf image to begin</h2>
+        <p>Plant identity and disease or healthy classification will be shown when supported.</p>
+        <p>Candidate-only results are clearly marked. Guidance is shown only when an existing matching knowledge entry is available; source citations are identified when recorded.</p>
+      </div>
     </section>
 
-    <section class="scan-history-section">
-        <div class="history-heading"><div><span class="badge">YOUR FIELD LOG</span><h2>Recent AI scans</h2><p>Saved on this device so you can review previous results.</p></div><button class="text-button" id="clearHistory" type="button">Clear history</button></div>
-        <div id="scanHistory" class="scan-history"><p class="empty-history">Your completed scans will appear here.</p></div>
+    <section class="scan-history-section" id="plantHistorySection">
+      <div class="history-heading"><div><span class="eyebrow">Saved on this device</span><h2>Recent plant identifications</h2><p>These local records are separate from historical disease scans.</p></div><button class="text-button" id="clearPlantHistory" type="button">Clear history</button></div>
+      <div id="plantScanHistory" class="scan-history"><p class="empty-history">Your plant identifications will appear here.</p></div>
     </section>
-
-    <footer>
-
-        <p>
-            © 2026 AgriVision AI | Smart Agriculture Solution
-        </p>
-
-    </footer>
-
-
-
-    <script src="js/script.js"></script>
-
-
-    <script src="js/chat.js"></script>
+  </main>
+  <footer class="site-footer"><p>AgriVision AI · Candidate model · Plant identification only</p></footer>
+  <script src="js/i18n.js?v=i18n-4"></script>
+  <script src="js/script.js?v=weather-state-1"></script>
+  <script src="js/chat-voice.js?v=voice-20261130-4"></script><script src="js/chat.js?v=chat-20261201-2"></script>
 </body>
-
 </html>

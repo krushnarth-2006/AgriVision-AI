@@ -10,6 +10,30 @@
 /* ---- v2 additions ---- */
 .sev{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;vertical-align:middle;background:#e8eee7;color:var(--green)}
 .sev-low{background:#fff4d6;color:#8a6410}.sev-moderate{background:#ffe6c7;color:#9a5410}.sev-high{background:#fde0dc;color:#a1291c}
+
+/* Plant-identification scanner */
+.upload-box #plantId{width:100%;margin:7px 0 3px;padding:12px 14px;border:1px solid #d8e1d7;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+.input-help{font-size:12px;margin:2px 0 14px;color:var(--muted)}
+#scanProgress[hidden]{display:none}
+#scanProgress:not([hidden]) div{width:32%;animation:scan-progress 1.1s ease-in-out infinite alternate}
+@keyframes scan-progress{to{transform:translateX(210%);width:42%}}
+.plant-result-layout{display:grid;grid-template-columns:minmax(180px,280px) 1fr;gap:24px;align-items:center}
+.identification-result-image{display:block;width:100%;max-height:280px;object-fit:contain;border-radius:14px;background:#f4f7f1}
+.plant-result-main h2{font-size:clamp(24px,3vw,34px);margin:5px 0}
+.plant-result-kicker,.plant-result-id,.plant-model-version{margin:5px 0;color:var(--muted);font-size:13px}
+.plant-result-confidence{display:flex;align-items:baseline;gap:10px;margin-top:14px;color:var(--muted)}
+.plant-result-confidence strong{font-size:30px;color:var(--green-dark)}
+.comparison-note{padding:10px 12px;border-radius:9px;background:#fff5dc;color:#74561b;font-size:13px}
+.plant-probabilities{margin-top:26px}
+.plant-probabilities h3{margin-bottom:12px}
+.plant-probabilities ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;list-style:none;padding:0;margin:0}
+.plant-probability-label{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.plant-probability-label strong{color:var(--green-dark);font-variant-numeric:tabular-nums}
+.plant-probability-track{height:8px;margin-top:5px;border-radius:8px;background:#e8eee7;overflow:hidden}
+.plant-probability-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#65a66c,#b5d78f)}
+.plant-identification-disclaimer{margin-top:22px;padding:12px 14px;border-radius:10px;background:#f5f6f1;color:var(--muted);font-size:13px}
+.history-thumb{width:48px;height:48px;object-fit:cover;border-radius:8px}
+@media(max-width:640px){.plant-result-layout{grid-template-columns:1fr}.identification-result-image{max-height:240px}.plant-probabilities ol{grid-template-columns:1fr}}
 .result-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.result-tools{display:flex;gap:8px}.result-tools .text-button{padding:7px 12px;font-size:12px}
 .warn-box{margin:10px 0;padding:12px 14px;border-radius:10px;background:#fff4d6;color:#7a5410;font-size:14px}
 .alt-list{margin-top:16px;display:grid;gap:8px}.alt-row{display:grid;grid-template-columns:1.4fr 1.6fr 52px;align-items:center;gap:10px;font-size:13px}.alt-row b{text-align:right;color:var(--green)}.alt-row .confidence-meter{margin:0}

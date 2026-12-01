@@ -1,0 +1,61 @@
+# AgriVision AI — MLOps parameter file
+# Legacy classifier configuration, kept unapproved pending class-map revalidation.
+
+model:
+  name: wambugu71/crop_leaf_diseases_vit
+  architecture: Vision Transformer (ViT-base-patch16-224)
+  framework: HuggingFace Transformers + PyTorch
+  task: Crop Leaf Disease Classification
+  version: v1.0
+  low_confidence_threshold: 60.0
+  top_k: 3
+
+classes:
+  - Potato___Late_Blight
+  - Potato___Early_Blight
+  - Potato___healthy
+  - Wheat___Brown_Rust
+  - Wheat___Yellow_Rust
+  - Wheat___Healthy
+  - Corn___Common_Rust
+  - Corn___Gray_Leaf_Spot
+  - Corn___Northern_Leaf_Blight
+  - Corn___healthy
+
+crops:
+  - Wheat
+  - Corn
+  - Potato
+
+retrain:
+  # Path where labeled crop leaf images live (relative to project root).
+  # Structure required: data/train_images/<ClassName>/image.jpg
+  train_data_dir: data/train_images
+  val_split: 0.15
+  test_split: 0.10
+  epochs: 5
+  batch_size: 16
+  learning_rate: 2.0e-5
+  warmup_steps: 100
+  # Save new model only if it beats this accuracy on the held-out test set.
+  min_accuracy_threshold: 0.70
+  output_dir: mlops/models/retrained
+
+evaluation:
+  # Images used for offline evaluation (optional, model works without them).
+  eval_data_dir: data/eval_images
+  batch_size: 32
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1
+
+mlflow:
+  experiment_name: agrivision-crop-disease-detection
+  tracking_uri: sqlite:///mlflow.db
+  artifact_location: ./mlartifacts
+
+dvc:
+  remote_name: local_storage
+  remote_path: .dvc_storage

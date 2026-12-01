@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "label_id": "disease.apple.black_rot",
+      "plant_id": "plant.apple",
+      "disease_name": "Black Rot",
+      "symptoms": "Apple leaves may show round spots with purple borders and tan centers. Fruit develops large brown rings and remains relatively firm; mummified fruit may remain on the tree. Branch cankers may be sunken, reddish-brown, rough, or cracked.",
+      "causes": "Black rot is caused by the fungus Botryosphaeria obtusa. It can persist in dead wood, cankers, and mummified fruit.",
+      "prevention": "Remove and discard mummified fruit and dead or infected branches to reduce sources of infection. Have uncertain cankers professionally diagnosed.",
+      "treatment": "Prune out dead or infected wood and remove diseased fruit. The cited extension guidance does not recommend a curative fungicide for established trunk cankers; seek local extension advice for orchard-specific management.",
+      "sources": [{"name": "West Virginia University Extension — Black Rot Disease in Apples", "url": "https://extension.wvu.edu/lawn-gardening-pests/plant-disease/tree-fruit-disease/black-rot-disease-in-apples", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.apple.apple_scab",
+      "plant_id": "plant.apple",
+      "disease_name": "Apple Scab",
+      "symptoms": "Olive-green to brown, velvety leaf spots can darken and merge; infected leaves may yellow and drop. Fruit lesions can become brown, corky, deformed, or cracked.",
+      "causes": "Apple scab is caused by Venturia inaequalis. The fungus overwinters on infected fallen leaves; spores spread in spring and infection requires leaf wetness.",
+      "prevention": "Remove or mulch fallen infected leaves and prune to maintain an open canopy that dries quickly. Disease-resistant varieties can reduce risk.",
+      "treatment": "Fungicides are protectants rather than cures for established infection. Use only products labeled for edible apples and follow current label directions and local extension guidance.",
+      "sources": [{"name": "University of Minnesota Extension — Apple scab of apples and crabapples", "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/apple-scab", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.apple.cedar_apple_rust",
+      "plant_id": "plant.apple",
+      "disease_name": "Cedar Apple Rust",
+      "symptoms": "Leaves may develop yellow then bright-orange spots with red margins; fruit can have rough green-to-brown irregular spots. The alternate juniper host may form woody galls with orange spore structures in wet spring weather.",
+      "causes": "Cedar-apple rust fungi in Gymnosporangium require both a susceptible Rosaceae host such as apple and a juniper or eastern red cedar host.",
+      "prevention": "Where practical, avoid placing susceptible apples close to eastern red cedar or junipers; prune out infected twigs and remove visible galls before spring spore structures form.",
+      "treatment": "The cited University of Minnesota guidance does not recommend fungicides for protecting trees from infection. Remove infected twigs and consult local extension if damage is significant.",
+      "sources": [{"name": "University of Minnesota Extension — Cedar-apple rust and related rust diseases", "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/cedar-apple-rust", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.grape.black_rot",
+      "plant_id": "plant.grape",
+      "disease_name": "Black Rot",
+      "symptoms": "Leaves can develop round tan or reddish-brown lesions with dark margins and black fruiting bodies. Infected berries turn brown and shrivel into hard, dark mummies.",
+      "causes": "The fungus Guignardia bidwellii overwinters in mummified berries and cane lesions; rain-splashed spores infect susceptible green tissues.",
+      "prevention": "Remove mummified berries and infected pruning material before spring growth; improve canopy airflow and consider resistant varieties.",
+      "treatment": "Penn State Extension describes early-season preventive fungicide timing for susceptible vineyards. Product choice and timing depend on local conditions; consult current local recommendations and product labels.",
+      "sources": [{"name": "Penn State Extension — Grape Disease: Black Rot", "url": "https://extension.psu.edu/grape-disease-black-rot", "supports": ["symptoms", "causes", "prevention", "treatment"]}, {"name": "University of Minnesota Extension — Black rot on grapes", "url": "https://blog-fruit-vegetable-ipm.extension.umn.edu/2026/06/black-rot-on-grapes-guignardia-bidwellii.html", "supports": ["prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.maize.common_rust",
+      "plant_id": "plant.maize",
+      "disease_name": "Common Rust",
+      "symptoms": "Rust-colored to dark-brown elongated pustules occur on both leaf surfaces and may darken with age; severe disease can cause yellowing and leaf death.",
+      "causes": "Common rust is caused by the fungus Puccinia sorghi. Cool, wet conditions favor disease development.",
+      "prevention": "Use resistant corn hybrids where available.",
+      "treatment": "UMN Extension notes fungicides may be beneficial in some cases, especially early when pustules are few; determine need with local crop advice and follow the product label.",
+      "sources": [{"name": "University of Minnesota Extension — Common rust on corn", "url": "https://extension.umn.edu/agriculture/crop-production/corn/common-rust-on-corn", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.maize.gray_leaf_spot",
+      "plant_id": "plant.maize",
+      "disease_name": "Gray Leaf Spot",
+      "symptoms": "Small necrotic spots expand into gray-to-brown rectangular lesions with parallel edges, often bounded by leaf veins.",
+      "causes": "Cercospora zeae-maydis survives in corn residue; warm, humid, wet conditions favor infection.",
+      "prevention": "Use resistant hybrids and rotate crops; residue management may help where appropriate.",
+      "treatment": "Fungicides may be considered when risk and crop economics justify them; consult local extension and follow the product label.",
+      "sources": [{"name": "University of Minnesota Extension — Gray leaf spot on corn", "url": "https://extension.umn.edu/agriculture/crop-production/corn/gray-leaf-spot-on-corn", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.maize.northern_leaf_blight",
+      "plant_id": "plant.maize",
+      "disease_name": "Northern Corn Leaf Blight",
+      "symptoms": "Long, canoe-shaped tan lesions with gray-green margins often begin on lower leaves and move upward.",
+      "causes": "Exserohilum turcicum survives on corn leaf debris; moderate temperatures and prolonged leaf moisture favor disease.",
+      "prevention": "Use resistant hybrids and consider crop rotation and residue tillage where appropriate.",
+      "treatment": "Fungicide use may be warranted in some susceptible seed-production inbreds; consult local extension and follow the product label.",
+      "sources": [{"name": "University of Minnesota Extension — Northern corn leaf blight", "url": "https://extension.umn.edu/agriculture/crop-production/corn/northern-corn-leaf-blight", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.potato.early_blight",
+      "plant_id": "plant.potato",
+      "disease_name": "Early Blight",
+      "symptoms": "Older leaves often develop round brown spots with target-like concentric rings and yellowing around lesions; severe leaves may brown and drop.",
+      "causes": "Early blight pathogens persist in infected crop debris and soil; disease is favored by moderate-to-warm conditions.",
+      "prevention": "Use crop rotation, maintain plant vigor, and reduce leaf wetness where practical.",
+      "treatment": "The cited extension source recommends integrated cultural management; fungicides, if considered, should be selected using current local guidance and product labels.",
+      "sources": [{"name": "University of Minnesota Extension — Early blight in tomato and potato", "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.potato.late_blight",
+      "plant_id": "plant.potato",
+      "disease_name": "Late Blight",
+      "symptoms": "Irregular water-soaked leaf spots expand to brown or purplish-black lesions; white sporulation may appear at lesion margins in humid weather. Tubers may develop firm brown decay.",
+      "causes": "Phytophthora infestans is a water mold spread from infected seed tubers, cull piles, volunteer plants, or nearby infected crops; cool, damp weather favors spread.",
+      "prevention": "Use certified seed tubers, eliminate cull piles and volunteer potatoes, avoid overhead irrigation, and remove infected crop debris.",
+      "treatment": "Seek prompt local extension advice when suspected. Preventive fungicide decisions are regional and must follow current local recommendations and product labels.",
+      "sources": [{"name": "UC Statewide IPM Program — Late Blight / Potato", "url": "https://ipm.ucanr.edu/agriculture/potato/late-blight/", "supports": ["symptoms", "causes", "prevention", "treatment"]}, {"name": "University of Minnesota Extension — Late blight of tomato and potato", "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.tomato.bacterial_spot",
+      "plant_id": "plant.tomato",
+      "disease_name": "Bacterial Spot",
+      "symptoms": "Small water-soaked spots turn dark brown or black; fruit may develop raised, scabby spots.",
+      "causes": "Xanthomonas bacteria can be seedborne and persist in crop debris or volunteer hosts; splashing water spreads infection.",
+      "prevention": "Use pathogen-free seed and disease-free transplants, rotate to nonhost crops, and avoid overhead irrigation.",
+      "treatment": "UC IPM reports preventive copper products can provide partial control in its regional guidance. Confirm local registration, crop label, and suitability before any use.",
+      "sources": [{"name": "UC Statewide IPM Program — Bacterial Spot / Tomato", "url": "https://ipm.ucanr.edu/agriculture/tomato/bacterial-spot/", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.tomato.early_blight",
+      "plant_id": "plant.tomato",
+      "disease_name": "Early Blight",
+      "symptoms": "Dark brown or black leaf spots often have concentric rings and appear first on older leaves; stem and fruit lesions may also occur.",
+      "causes": "Alternaria solani spores spread by wind and require moisture for infection.",
+      "prevention": "Avoid overhead irrigation and rotate crops where feasible.",
+      "treatment": "UC IPM describes copper fungicides as a possible control in its regional home-garden guidance. Consult local extension and follow the current label.",
+      "sources": [{"name": "UC Statewide IPM Program — Early Blight on Tomatoes", "url": "https://ipm.ucanr.edu/home-and-landscape/early-blight-on-tomatoes/", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.tomato.late_blight",
+      "plant_id": "plant.tomato",
+      "disease_name": "Late Blight",
+      "symptoms": "Water-soaked leaf areas quickly enlarge into oily purple-brown blotches; pale sporulation may occur on leaf undersides in humid conditions. Fruit lesions remain firm initially.",
+      "causes": "Phytophthora infestans is spread by windborne spores and infected plant material; prolonged humid, mild weather favors infection.",
+      "prevention": "Use disease-free transplants, remove volunteer tomato and potato plants, and avoid sprinkler irrigation where possible.",
+      "treatment": "Remove infected plants and obtain local extension advice promptly. Any fungicide program is regional and must follow current labels.",
+      "sources": [{"name": "UC Statewide IPM Program — Late Blight / Tomato", "url": "https://ipm.ucanr.edu/agriculture/tomato/late-blight/", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.tomato.tomato_yellow_leaf_curl_virus",
+      "plant_id": "plant.tomato",
+      "disease_name": "Tomato Yellow Leaf Curl Virus",
+      "symptoms": "New leaves may become small, upward-curled, crumpled, and yellow between or along veins; plants can be stunted and flowers may drop.",
+      "causes": "Tomato yellow leaf curl virus is transmitted by whiteflies.",
+      "prevention": "Use clean transplants and prevent movement of infested transplants or hosts from affected areas; manage whitefly exposure using local integrated pest-management guidance.",
+      "treatment": "No curative treatment is offered here for a virus-infected plant. Remove suspect plants as advised by local extension and control spread through vector and transplant management.",
+      "sources": [{"name": "UC Statewide IPM Program — Tomato Yellow Leaf Curl", "url": "https://ipm.ucanr.edu/agriculture/tomato/tomato-yellow-leaf-curl/", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.bell_pepper.bacterial_spot",
+      "plant_id": "plant.bell_pepper",
+      "disease_name": "Bacterial Spot",
+      "symptoms": "Small angular water-soaked spots usually begin on leaf undersides and turn brown; stem cankers may be raised and fruit spots become brown, rough, and wart-like.",
+      "causes": "Xanthomonas campestris pv. vesicatoria is seedborne and may arrive on transplants; high humidity and surface moisture favor infection.",
+      "prevention": "Use pathogen-negative seed or disease-free transplants, rotate away from peppers, and use drip or furrow irrigation rather than overhead irrigation.",
+      "treatment": "UC IPM says copper treatment is justified only under high disease pressure and notes resistance can occur. Confirm local registration and consult local extension before use.",
+      "sources": [{"name": "UC Statewide IPM Program — Bacterial Spot / Peppers", "url": "https://ipm.ucanr.edu/agriculture/peppers/bacterial-spot/", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.peach.bacterial_spot",
+      "plant_id": "plant.peach",
+      "disease_name": "Bacterial Spot",
+      "symptoms": "May cause leaf lesions and premature defoliation; fruit and severity vary with cultivar and weather.",
+      "causes": "Xanthomonas arboricola pv. pruni causes bacterial spot of peach and other stone fruit; warm, wet, windy conditions can favor disease.",
+      "prevention": "Monitor susceptible cultivars during favorable weather and use locally appropriate integrated orchard management.",
+      "treatment": "Penn State Extension describes management as difficult and dependent on cultivar, weather, and orchard conditions. Do not apply a product based on this screening result; seek local extension guidance and follow current labels.",
+      "sources": [{"name": "Penn State Extension — Stone Fruit Disease: Bacterial Spot, Refining Disease Management", "url": "https://extension.psu.edu/stone-fruit-disease-bacterial-spot-refining-disease-management", "supports": ["symptoms", "causes", "prevention", "treatment"]}, {"name": "Penn State Extension — Managing Orchards in a No Crop Year", "url": "https://extension.psu.edu/managing-orchards-in-a-no-crop-year-protecting-tree-health-for-next-season", "supports": ["prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.cherry.powdery_mildew",
+      "plant_id": "plant.cherry",
+      "disease_name": "Powdery Mildew",
+      "symptoms": "White fungal growth can form a powdery mat on leaf surfaces, often first visible on leaf undersides; severe infection may make leaves brittle and contribute to premature leaf removal.",
+      "causes": "Powdery mildew is caused by fungi; high humidity and intermittent moisture can favor infection. Disease importance varies by region and season.",
+      "prevention": "Scout leaves, including undersides, and use regionally appropriate orchard practices.",
+      "treatment": "Michigan State Extension evaluated fungicide groups and timing for its regional tart-cherry context. Consult local extension and current labels; this page gives no product or dosage recommendation.",
+      "sources": [{"name": "Michigan State University Extension — Management of Cherry Powdery Mildew", "url": "https://www.canr.msu.edu/uploads/files/Research_Center/NW_Mich_Hort/Pests_IPM_Mgmt/MgmtCherryPowderyMildew.pdf", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.tomato.leaf_mold",
+      "plant_id": "plant.tomato",
+      "disease_name": "Leaf Mold",
+      "symptoms": "Older leaves develop pale yellow-green spots on top with olive-green to brown velvety growth underneath; affected leaves may wither and die.",
+      "causes": "Passalora fulva causes leaf mold; high relative humidity and dense, poorly ventilated protected crops favor it.",
+      "prevention": "Improve spacing and air movement, reduce humidity, and use resistant varieties where appropriate, recognizing pathogen races can defeat some resistance.",
+      "treatment": "Use cultural measures and consult local greenhouse extension guidance before considering any labeled control; no product or rate is prescribed here.",
+      "sources": [{"name": "University of Minnesota Extension - Tomato leaf mold", "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-leaf-mold", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.tomato.septoria_leaf_spot",
+      "plant_id": "plant.tomato",
+      "disease_name": "Septoria Leaf Spot",
+      "symptoms": "Small round leaf spots have dark edges and tan or gray centers; tiny black spore structures may appear within spots.",
+      "causes": "Septoria lycopersici spreads from infected debris and soil by splashing spores; moisture favors infection.",
+      "prevention": "Remove affected lower leaves, mulch soil, stake plants for airflow, water at the base, and rotate crops.",
+      "treatment": "UMN Extension says most home gardens do not need fungicides for common tomato leaf spots; use cultural controls and seek local advice for severe disease.",
+      "sources": [{"name": "University of Minnesota Extension - Tomato leaf spot diseases", "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.tomato.target_spot",
+      "plant_id": "plant.tomato",
+      "disease_name": "Target Spot",
+      "symptoms": "Tomato target spot can form brown leaf or fruit lesions with concentric ring patterns; visual diagnosis may overlap with other leaf spot diseases.",
+      "causes": "Corynespora cassiicola causes target spot. Confirm diagnosis because several tomato diseases can look similar.",
+      "prevention": "Start with clean transplants, rotate with nonsolanaceous crops, and remove volunteer plants, weeds, and crop debris that may carry inoculum.",
+      "treatment": "Use disease-specific recommendations from local extension after diagnosis; this reference supports cultural practices, not a universal chemical treatment.",
+      "sources": [{"name": "University of Florida IFAS Extension - Target Spot of Tomato", "url": "https://ask.ifas.ufl.edu/publication/pp351", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.tomato.tomato_mosaic_virus",
+      "plant_id": "plant.tomato",
+      "disease_name": "Tomato Mosaic Virus",
+      "symptoms": "Leaves may show a mild mosaic and malformation; fruit can develop necrotic patterns. Symptoms vary by cultivar and virus strain.",
+      "causes": "Tomato mosaic virus is spread mechanically through handling, contaminated tools, seed, and infected plant debris.",
+      "prevention": "Use treated or clean seed, practice sanitation of hands and tools, and consider cultivars with resistance to relevant strains.",
+      "treatment": "There is no curative pesticide treatment for an infected plant; remove suspected infected plants and follow sanitation practices to reduce spread.",
+      "sources": [{"name": "UC Statewide IPM Program - Tobacco Mosaic / Tomato", "url": "https://ipm.ucanr.edu/agriculture/tomato/tobacco-mosaic/", "supports": ["symptoms", "causes", "prevention", "treatment"]}, {"name": "University of Minnesota Extension - Tomato viruses", "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/tomato-viruses", "supports": ["treatment"]}]
+    },
+    {
+      "label_id": "disease.grape.esca_black_measles",
+      "plant_id": "plant.grape",
+      "disease_name": "Esca (Black Measles)",
+      "symptoms": "Symptoms can vary between years; affected vines may have foliar symptoms, spotted or decaying berries, and dark concentric spots in cross-sections of woody tissue. Severe vines may suffer dieback.",
+      "causes": "Esca is a grapevine trunk disease complex. Spores from diseased woody tissue can infect pruning wounds; infection establishes permanent localized wood damage.",
+      "prevention": "Protect pruning wounds and use grape trunk-disease prevention practices appropriate to the region; confirm suspected trunk disease with a specialist.",
+      "treatment": "UC IPM notes established wood infections cannot be eradicated by fungicide applications. Follow linked trunk-disease management guidance and seek vineyard extension advice.",
+      "sources": [{"name": "UC Statewide IPM Program - Esca (Black Measles) / Grape", "url": "https://ipm.ucanr.edu/agriculture/grape/esca-black-measles/", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.grape.leaf_blight_isariopsis_leaf_spot",
+      "plant_id": "plant.grape",
+      "disease_name": "Leaf Blight (Isariopsis Leaf Spot)",
+      "symptoms": "Leaf spots are light-to-dark brown, round to irregular, sometimes with yellow or purplish margins; lesions can merge and leaves may become brittle.",
+      "causes": "Pseudocercospora vitis survives in infected leaves on the ground and spreads by wind and rain splash.",
+      "prevention": "Remove infected leaf litter and avoid prolonged leaf wetness where practical.",
+      "treatment": "A crop-specific treatment recommendation was not present in the cited scouting reference; consult local grape extension for diagnosis and management options.",
+      "sources": [{"name": "Michigan State University Extension - A Pocket Guide for Grape IPM Scouting", "url": "https://www.canr.msu.edu/grapes/uploads/files/GrapeGuide-PDF-final2020.pdf", "supports": ["symptoms", "causes", "prevention"]}]
+    },
+    {
+      "label_id": "disease.wheat.brown_rust_leaf_rust",
+      "plant_id": "plant.wheat",
+      "disease_name": "Brown Rust (Leaf Rust)",
+      "symptoms": "Leaf rust causes orange-brown pustules on wheat foliage; appearance varies with cultivar and pathogen race.",
+      "causes": "Leaf rust is caused by Puccinia triticina.",
+      "prevention": "Use wheat varieties with effective resistance where available and scout according to local crop guidance.",
+      "treatment": "Fungicide decisions depend on crop stage, variety susceptibility, and local rules; consult a local agronomist or extension service and follow current labels.",
+      "sources": [{"name": "Agriculture Victoria - Leaf rust of wheat", "url": "https://agriculture.vic.gov.au/biosecurity/plant-diseases/grain-pulses-and-cereal-diseases/leaf-rust-of-wheat", "supports": ["symptoms", "causes", "prevention", "treatment"]}, {"name": "Oklahoma State University Extension - Wheat Leaf Rust", "url": "https://extension.okstate.edu/programs/digital-diagnostics/plant-diseases/wheat-leaf-rust", "supports": ["prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.wheat.yellow_stripe_rust",
+      "plant_id": "plant.wheat",
+      "disease_name": "Yellow (Stripe) Rust",
+      "symptoms": "Yellow-orange pustules often form in parallel stripes along wheat leaves; stripe rust is favored by cool conditions and intermittent rain or dew.",
+      "causes": "Stripe rust is caused by Puccinia striiformis f. sp. tritici.",
+      "prevention": "Remove volunteer wheat before sowing and use locally adapted resistant cultivars where available.",
+      "treatment": "Fungicide timing depends on crop stage and local disease pressure; consult local extension and follow current product labels.",
+      "sources": [{"name": "University of Minnesota Extension - Stripe Rust of Wheat", "url": "https://blog-crop-news.extension.umn.edu/2024/06/stripe-rust-of-wheat.html", "supports": ["symptoms", "causes", "treatment"]}, {"name": "Agriculture Victoria - Stripe rust of wheat", "url": "https://agriculture.vic.gov.au/biosecurity/plant-diseases/grain-pulses-and-cereal-diseases/stripe-rust-of-wheat", "supports": ["prevention", "treatment"]}]
+    },
+    {
+      "label_id": "disease.strawberry.leaf_scorch",
+      "plant_id": "plant.strawberry",
+      "disease_name": "Leaf Scorch",
+      "symptoms": "Small solid purple spots form on leaves; surrounding tissue may redden or purple, then dry and curl so leaves appear scorched.",
+      "causes": "Diplocarpon earlianum overwinters in infected leaves and debris; spores spread by wind and splashing water, with prolonged leaf wetness favoring infection.",
+      "prevention": "Remove infected leaf debris and promote faster drying of foliage; avoid practices that prolong leaf wetness.",
+      "treatment": "The cited home-garden reference points to cultural disease management; confirm any chemical control with local extension and current labels.",
+      "sources": [{"name": "University of Minnesota Extension — Growing strawberries in the home garden", "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-strawberries-in-the-home-garden", "supports": ["symptoms", "causes", "prevention", "treatment"]}]
+    }
+  ]
+}

@@ -1,190 +1,84 @@
-/* AgriVision AI - Krishi Saathi multilingual farmer assistant + PWA bootstrap.
-   Injects its own styles / manifest / icons, builds a floating chat widget with
-   voice in/out, quick replies and last-scan context, and registers the service
-   worker for offline installability. Runs on every page. */
+/* Krishi Saathi farmer chat widget: three languages, four actions, optional browser voice. */
 (function () {
   "use strict";
-  const BACKEND = window.AGRIVISION_API || "http://127.0.0.1:8000";
-  const LANGS = [
-    { code: "en", name: "English" }, { code: "hi", name: "हिन्दी" }, { code: "mr", name: "मराठी" },
-    { code: "bn", name: "বাংলা" }, { code: "ta", name: "தமிழ்" }, { code: "te", name: "తెలుగు" },
-  ];
-  const VOICE = { en: "en-IN", hi: "hi-IN", mr: "mr-IN", bn: "bn-IN", ta: "ta-IN", te: "te-IN" };
-  const LANG_KEY = "agrivision.lang";
-  const SPEAKER_KEY = "agrivision.speaker";
-  const HIST_KEY = "agrivision.scan-history.v2";
-  const WEATHER_KEY = "agrivision.weather.v1";
-
-  const CHIPS = {
-    en: [["Treatment for late blight", "treatment for late blight"], ["Prevent yellow rust", "how to prevent yellow rust"], ["Today's disease risk", "weather risk today"], ["Crop prices", "market prices"]],
-    hi: [["पछेती झुलसे का इलाज", "पछेती झुलसा का इलाज"], ["पीला रतुआ रोकें", "पीला रतुआ रोकथाम"], ["आज का रोग जोखिम", "आज का रोग जोखिम"], ["फसल भाव", "फसल भाव"]],
-    mr: [["उशिरा झुलसा उपचार", "उशिरा झुलसा उपचार"], ["पीला रतुआ प्रतिबंध", "पीला रतुआ प्रतिबंध"], ["आजचा रोग धोका", "आजचा रोग धोका"], ["पीक भाव", "पीक भाव"]],
-    bn: [["দেরি ঝলসা চিকিৎসা", "দেরি ঝলসা চিকিৎসা"], ["হলুদ রতুয়া প্রতিরোধ", "হলুদ রতুয়া প্রতিরোধ"], ["আজকের রোগ ঝুঁকি", "আজকের রোগ ঝুঁকি"], ["ফসল দাম", "ফসল দাম"]],
-    ta: [["தாமத கருகல் சிகிச்சை", "தாமத கருகல் சிகிச்சை"], ["மஞ்சள் துரு தடுப்பு", "மஞ்சள் துரு தடுப்பு"], ["இன்றைய நோய் ஆபத்து", "இன்றைய நோய் ஆபத்து"], ["பயிர் விலை", "பயிர் விலை"]],
-    te: [["ఆలస్య మంట చికిత్స", "ఆలస్య మంట చికిత్స"], ["పసుపు తుప్పు నివారణ", "పసుపు తుప్పు నివారణ"], ["నేటి వ్యాధి ప్రమాదం", "నేటి వ్యాధి ప్రమాదం"], ["పంట ధరలు", "పంట ధరలు"]],
+  const style = document.createElement("link");
+  style.rel = "stylesheet";
+  style.href = "css/v3.css?v=chat-20261130-6";
+  document.head.append(style);
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=17").catch(() => {}), { once: true });
+  }
+  const BACKEND = window.AGRIVISION_API || ((location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname)) ? "http://127.0.0.1:8000" : location.origin);
+  const LANGS = [{code:"en",name:"English"},{code:"mr",name:"मराठी"},{code:"hi",name:"हिन्दी"}];
+  const LOCALE = {en:"en-IN",mr:"mr-IN",hi:"hi-IN"};
+  const TEXT = {
+    en:{placeholder:"Type your question…",listen:"Listening… Speak now, then tap stop.",processing:"Processing speech…",denied:"Microphone permission was denied. You can type your question.",unavailable:"Voice input is unavailable in this browser. You can type your question.",empty:"I could not recognize speech. Please try again or type your question.",voiceMissing:"A {lang} speech voice is not available on this device. You can read the reply on screen.",noReport:"Please upload a leaf image and wait for its diagnosis first.", report:"Explain My Disease Report", prevention:"Disease Prevention Tips", weather:"Today's Weather & Disease Risk", prices:"Crop Prices", welcome:"Namaste! I’m Krishi Saathi. Ask me about your crop, disease, weather risk, or crop prices."},
+    mr:{placeholder:"तुमचा प्रश्न लिहा…",listen:"ऐकत आहे… आता बोला, मग थांबा दाबा.",processing:"आवाज ओळखत आहे…",denied:"मायक्रोफोनची परवानगी मिळाली नाही. तुम्ही प्रश्न लिहू शकता.",unavailable:"या ब्राउझरमध्ये आवाज ओळख उपलब्ध नाही. तुम्ही प्रश्न लिहू शकता.",empty:"आवाज समजला नाही. पुन्हा प्रयत्न करा किंवा प्रश्न लिहा.",voiceMissing:"या उपकरणावर मराठी आवाज उपलब्ध नाही. उत्तर स्क्रीनवर वाचा.",noReport:"कृपया आधी पानाचा फोटो अपलोड करून निदान मिळवा.",report:"माझा रोग अहवाल समजावून सांगा",prevention:"रोग प्रतिबंधक उपाय",weather:"आजचे हवामान आणि रोगाचा धोका",prices:"पीक बाजारभाव",welcome:"नमस्कार! मी कृषी साथी आहे. पिके, रोग, हवामानाचा धोका किंवा बाजारभाव विचारा."},
+    hi:{placeholder:"अपना सवाल लिखें…",listen:"सुन रही हूँ… अब बोलें, फिर रोकें दबाएँ।",processing:"आवाज़ समझ रही हूँ…",denied:"माइक्रोफ़ोन की अनुमति नहीं मिली। आप अपना सवाल लिख सकते हैं।",unavailable:"इस ब्राउज़र में आवाज़ पहचान उपलब्ध नहीं है। आप सवाल लिख सकते हैं।",empty:"आवाज़ समझ नहीं आई। फिर कोशिश करें या सवाल लिखें।",voiceMissing:"इस डिवाइस पर हिन्दी आवाज़ उपलब्ध नहीं है। जवाब स्क्रीन पर पढ़ें।",noReport:"पहले पत्ती की तस्वीर अपलोड करके निदान प्राप्त करें।",report:"मेरी रोग रिपोर्ट समझाएँ",prevention:"रोग से बचाव के उपाय",weather:"आज का मौसम और रोग का जोखिम",prices:"फसल के भाव",welcome:"नमस्ते! मैं कृषि साथी हूँ। फसल, रोग, मौसम के जोखिम या बाज़ार भाव पूछें।"}
   };
-  const GEN_CHIPS = {
-    en: [["How to improve soil fertility?", "How can I improve my soil fertility organically?"], ["Govt schemes for farmers", "Which government schemes help small farmers in India?"], ["When to irrigate wheat?", "What is the best time to irrigate wheat?"]],
-    hi: [["मिट्टी की उर्वरता कैसे बढ़ाएं?", "मिट्टी की उर्वरता जैविक तरीके से कैसे बढ़ाएं?"], ["किसान योजनाएं", "भारत में छोटे किसानों के लिए कौन सी सरकारी योजनाएं हैं?"], ["गेहूं में सिंचाई", "गेहूं में सिंचाई का सही समय क्या है?"]],
-    mr: [["मातीची सुपीकता कशी वाढवावी?", "मातीची सुपीकता सेंद्रियरित्या कशी वाढवावी?"], ["शेतकरी योजना", "लहान शेतकऱ्यांसाठी कोणत्या सरकारी योजना आहेत?"]],
-    bn: [["মাটির উর্বরতা কীভাবে বাড়াবেন?", "জৈবিক উপায়ে মাটির উর্বরতা কীভাবে বাড়াবেন?"], ["কৃষক পরিকল্পনা", "ভারতে ছোট কৃষকদের জন্য কোন সরকারি পরিকল্পনা আছে?"]],
-    ta: [["மண் வளத்தை எப்படி மேம்படுத்துவது?", "இயற்கை முறையில் மண் வளத்தை எப்படி மேம்படுத்துவது?"], ["விவசாயி திட்டங்கள்", "இந்தியாவில் சிறு விவசாயிகளுக்கு என்ன அரசு திட்டங்கள் உள்ளன?"]],
-    te: [["నేల సారాన్ని ఎలా పెంచాలి?", "సేంద్రియంగా నేల సారాన్ని ఎలా పెంచాలి?"], ["రైతు పథకాలు", "భారతదేశంలో చిన్న రైతుల కోసం ఏ ప్రభుత్వ పథకాలు ఉన్నాయి?"]],
+  const ASK = {report:"Explain my latest disease report",prevention:"Give disease prevention advice for my latest disease report",weather:"weather risk today",prices:"market prices"};
+  const VOICE_STATUS = {
+    en:{enable:"Tap the speaker to hear replies in English.",muted:"Voice replies are muted.",ready:"Voice replies enabled.",speaking:"Speaking…",missing:"No matching English voice is installed. Text replies are still available.",unsupported:"Speech output is not supported in this browser.",gesture:"Tap the speaker to allow speech, then try again.",failed:"Speech could not start. Check audio settings and try again."},
+    mr:{enable:"मराठी उत्तरे ऐकण्यासाठी स्पीकर सुरू करा.",muted:"आवाज बंद आहे.",ready:"आवाज सुरू आहे.",speaking:"आवाज सुरू आहे…",missing:"या उपकरणावर मराठी आवाज उपलब्ध नाही. उत्तर स्क्रीनवर वाचा.",unsupported:"या ब्राउझरमध्ये आवाज सुरू करण्याची सुविधा नाही.",gesture:"आवाज ऐकण्यासाठी स्पीकर सुरू करा आणि पुन्हा प्रयत्न करा.",failed:"आवाज सुरू झाला नाही. ध्वनी सेटिंग तपासून पुन्हा प्रयत्न करा."},
+    hi:{enable:"हिन्दी जवाब सुनने के लिए स्पीकर चालू करें।",muted:"आवाज़ बंद है।",ready:"आवाज़ चालू है।",speaking:"आवाज़ चल रही है…",missing:"इस डिवाइस पर हिन्दी आवाज़ उपलब्ध नहीं है। जवाब स्क्रीन पर पढ़ें।",unsupported:"इस ब्राउज़र में आवाज़ चलाने की सुविधा नहीं है।",gesture:"आवाज़ सुनने के लिए स्पीकर चालू करें और फिर कोशिश करें।",failed:"आवाज़ शुरू नहीं हुई। ऑडियो सेटिंग जाँचकर फिर कोशिश करें।"}
   };
-  const SCAN_CHIP = { en: "Explain my last scan", hi: "मेरी पिछली जांच बताओ", mr: "माझ्या शेवटच्या स्कॅनचे सांगा", bn: "শেষ স্ক্যান ব্যাখ্যা করো", ta: "கடைசி ஸ்கேனை விளக்கு", te: "నా చివరి స్కాన్ వివరించు" };
-  const OFFLINE = { en: "I'm offline right now. Start the backend on port 8000.", hi: "मैं अभी ऑफ़लाइन हूँ। बैकएंड पोर्ट 8000 पर चालू करें।", mr: "मी आत्ता ऑफलाइन आहे. बॅकएंड पोर्ट 8000 वर सुरू करा.", bn: "আমি এখন অফলাইন। ব্যাকএন্ড পোর্ট ৮০০০-এ চালু করুন।", ta: "நான் இப்போது ஆஃப்லைன். பேக்எண்டை போர்ட் 8000-இல் தொடங்கவும்.", te: "నేను ఇప్పుడు ఆఫ్‌లైన్. బ్యాకెండ్‌ను పోర్ట్ 8000 వద్ద ప్రారంభించండి." };
-
-  /* ---------- bootstrap: styles, manifest, icons, service worker ---------- */
-  function head(name, attrs) {
-    const el = document.createElement(name);
-    for (const k in attrs) el.setAttribute(k, attrs[k]);
-    document.head.appendChild(el);
-    return el;
+  Object.assign(VOICE_STATUS.mr,{enable:"\u091c\u0935\u093e\u092c \u0906\u0915\u093e\u0930\u0923\u094d\u092f\u093e\u0938\u093e\u0920\u0940 \u0906\u0935\u093e\u091c \u0938\u0941\u0930\u0942 \u0915\u0930\u093e.",muted:"\u0906\u0935\u093e\u091c \u092c\u0902\u0926 \u0906\u0939\u0947.",ready:"\u0906\u0935\u093e\u091c \u0938\u0941\u0930\u0942 \u0906\u0939\u0947.",speaking:"\u0906\u0935\u093e\u091c \u0938\u0941\u0930\u0942 \u0906\u0939\u0947...",stopped:"\u0906\u0935\u093e\u091c \u0925\u093e\u0902\u092c\u0935\u0932\u0940.",missing:"\u0907\u0925\u0947 \u092e\u0930\u093e\u0920\u0940 \u0906\u0935\u093e\u091c \u0909\u092a\u0932\u092c\u094d\u0927 \u0928\u093e\u0939\u0940. \u092e\u091c\u0915\u0942\u0930 \u0935\u093e\u091a\u093e.",unsupported:"\u092f\u093e \u092c\u094d\u0930\u093e\u0909\u091d\u0930\u092e\u0927\u094d\u092f\u0947 \u0906\u0935\u093e\u091c \u0924\u092f\u093e\u0930 \u0915\u0930\u0923\u094d\u092f\u093e\u091a\u0940 \u0938\u0941\u0935\u093f\u0927\u093e \u0928\u093e\u0939\u0940.",gesture:"\u0906\u0935\u093e\u091c \u0910\u0915\u0923\u094d\u092f\u093e\u0938\u093e\u0920\u0940 \u092c\u094b\u0932\u0924\u093e\u0928\u093e \u0906\u0935\u093e\u091c \u0938\u0941\u0930\u0942 \u0915\u0930\u093e.",failed:"\u0906\u0935\u093e\u091c \u0924\u092f\u093e\u0930 \u0915\u0930\u0924\u093e \u0906\u0932\u093e \u0928\u093e\u0939\u0940. \u092a\u0941\u0928\u094d\u0939\u093e \u092a\u094d\u0930\u092f\u0924\u094d\u0928 \u0915\u0930\u093e."});
+  Object.assign(VOICE_STATUS.hi,{enable:"\u091c\u0935\u093e\u092c \u0938\u0941\u0928\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0906\u0935\u093e\u091c\u093c \u091a\u093e\u0932\u0942 \u0915\u0930\u0947\u0902.",muted:"\u0906\u0935\u093e\u091c\u093c \u092c\u0902\u0926 \u0939\u0948.",ready:"\u0906\u0935\u093e\u091c\u093c \u091a\u093e\u0932\u0942 \u0939\u0948.",speaking:"\u0906\u0935\u093e\u091c\u093c \u091a\u0932 \u0930\u0939\u0940 \u0939\u0948...",stopped:"\u0906\u0935\u093e\u091c\u093c \u0930\u094b\u0915 \u0926\u0940 \u0917\u0908.",missing:"\u0907\u0938 \u0909\u092a\u0915\u0930\u0923 \u092a\u0930 \u0939\u093f\u0902\u0926\u0940 \u0906\u0935\u093e\u091c\u093c \u0928\u0939\u0940\u0902 \u0939\u0948. \u091c\u0935\u093e\u092c \u092a\u0922\u093c\u0947\u0902.",unsupported:"\u0907\u0938 \u092c\u094d\u0930\u093e\u0909\u091c\u093c\u0930 \u092e\u0947\u0902 \u0906\u0935\u093e\u091c\u093c \u0915\u093e \u0938\u092e\u0930\u094d\u0925\u0928 \u0928\u0939\u0940\u0902 \u0939\u0948.",gesture:"\u0906\u0935\u093e\u091c\u093c \u0938\u0941\u0928\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u092c\u094b\u0932\u0924\u0947 \u0938\u092e\u092f \u0906\u0935\u093e\u091c\u093c \u091a\u093e\u0932\u0942 \u0915\u0930\u0947\u0902.",failed:"\u0906\u0935\u093e\u091c\u093c \u0924\u0948\u092f\u093e\u0930 \u0915\u0930\u0928\u0947 \u092f\u093e \u091a\u0932\u093e\u0928\u0947 \u092e\u0947\u0902 \u0926\u093f\u0915\u094d\u0915\u0924 \u0939\u0941\u0908. \u092a\u0941\u0928\u0903 \u092a\u094d\u0930\u092f\u093e\u0938 \u0915\u0930\u0947\u0902."});
+  const LANG_KEY="agrivision.lang", SPEAKER_KEY="agrivision.speaker", WEATHER_KEY="agrivision.weather.v1", REPORT_KEY="agrivision.latest-disease-report.v1";
+  let lang=window.AgriVisionI18n?.getLanguage()||localStorage.getItem(LANG_KEY)||"en"; if(!LOCALE[lang])lang="en";
+  let recognition=null, listening=false, speakerOn=localStorage.getItem(SPEAKER_KEY)==="1", latestReply="";
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const fab=document.createElement("button"); fab.id="krishi-fab"; fab.type="button"; fab.setAttribute("aria-label","Open Krishi Saathi assistant"); fab.textContent="🌱 Krishi Saathi"; document.body.append(fab);
+  const panel=document.createElement("section"); panel.id="krishi-panel"; panel.hidden=true; panel.setAttribute("role","dialog"); panel.setAttribute("aria-label","Krishi Saathi assistant");
+  panel.innerHTML='<header class="krishi-head"><strong>Krishi Saathi</strong><div class="krishi-head-tools"><select id="krishi-lang" aria-label="Language"></select><button id="krishi-speak" class="krishi-icon-btn krishi-voice-toggle" type="button" aria-label="Enable spoken replies" aria-pressed="false"></button><button id="krishi-close" class="krishi-icon-btn" type="button" aria-label="Close">×</button></div></header><div id="krishi-messages" class="krishi-messages" aria-live="polite"></div><div id="krishi-status" class="krishi-status" role="status" aria-live="polite"></div><nav id="krishi-chips" class="krishi-chips" aria-label="Quick actions"></nav><div class="krishi-input-row"><button id="krishi-mic" class="krishi-icon-btn krishi-mic" type="button" aria-label="Start voice input" title="Speak">🎙</button><textarea id="krishi-input" rows="1" aria-label="Type your question"></textarea><button id="krishi-send" class="krishi-send" type="button" aria-label="Send">➤</button></div>';
+  document.body.append(panel);
+  const $=id=>document.getElementById(id), messages=$("krishi-messages"), input=$("krishi-input"), langSelect=$("krishi-lang"), status=$("krishi-status"), mic=$("krishi-mic"), synth=window.speechSynthesis;
+  async function cloudSpeak(text,language){const response=await fetch(`${BACKEND}/chat/speech`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,lang:language}),signal:AbortSignal.timeout(25000)});if(!response.ok)throw Error("cloud speech unavailable");const objectUrl=URL.createObjectURL(await response.blob()),audio=new Audio(objectUrl);let revoked=false;const release=()=>{if(!revoked){URL.revokeObjectURL(objectUrl);revoked=true;}};const done=new Promise((resolve,reject)=>{audio.onended=()=>{release();resolve();};audio.onerror=()=>{release();reject(Error("audio playback failed"));};});return {done,start:()=>audio.play(),stop(){audio.pause();audio.currentTime=0;release();}};}
+  const voiceController=window.KrishiSaathiVoice&&window.KrishiSaathiVoice.createVoiceController({synth,Utterance:window.SpeechSynthesisUtterance,locale:LOCALE,fallbackSpeak:cloudSpeak,status:(code,language)=>{if(code==="gesture"){speakerOn=false;localStorage.setItem(SPEAKER_KEY,"0");setVoiceControl();}const speechErrors={hi:"\u092d\u093e\u0937\u093e \u0915\u0940 \u0906\u0935\u093e\u091c\u093c \u0924\u0948\u092f\u093e\u0930 \u092f\u093e \u091a\u0932\u093e\u0928\u0947 \u092e\u0947\u0902 \u0926\u093f\u0915\u094d\u0915\u0924 \u0939\u0941\u0908. \u0915\u0943\u092a\u092f\u093e \u092a\u0941\u0928\u0903 \u092a\u094d\u0930\u092f\u093e\u0938 \u0915\u0930\u0947\u0902.",mr:"\u092d\u093e\u0937\u0947\u0924\u0940\u0932 \u0906\u0935\u093e\u091c \u0924\u092f\u093e\u0930 \u0915\u0930\u0923\u094d\u092f\u093e\u0924 \u0915\u093f\u0902\u0935\u093e \u0935\u093e\u091c\u0935\u0923\u094d\u092f\u093e\u0924 \u0905\u0921\u091a\u0923 \u0906\u0932\u0940. \u0915\u0943\u092a\u092f\u093e \u092a\u0941\u0928\u094d\u0939\u093e \u092a\u094d\u0930\u092f\u0924\u094d\u0928 \u0915\u0930\u093e."};status.textContent=code==="failed"&&language!=="en"?speechErrors[language]:(VOICE_STATUS[language]||VOICE_STATUS.en)[code]||VOICE_STATUS.en.failed;}});
+  function setVoiceControl(){const button=$("krishi-speak"),labels={en:{on:"Mute spoken replies",off:"Enable spoken replies"},hi:{on:"आवाज़ बंद करें",off:"आवाज़ चालू करें"},mr:{on:"आवाज बंद करा",off:"आवाज सुरू करा"}},label=(labels[lang]||labels.en)[speakerOn?"on":"off"];button.innerHTML=speakerOn?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a5 5 0 0 1 0 6"/><path d="M18 6a9 9 0 0 1 0 12"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>';button.title=label;button.setAttribute("aria-label",label);button.setAttribute("aria-pressed",String(speakerOn));button.classList.toggle("is-on",speakerOn);button.classList.toggle("needs-enable",!speakerOn);}
+  LANGS.forEach(item=>{const o=document.createElement("option");o.value=item.code;o.textContent=item.name;o.selected=item.code===lang;langSelect.append(o);});
+  setVoiceControl();
+  status.textContent=speakerOn?VOICE_STATUS[lang].ready:VOICE_STATUS[lang].enable;
+  function sayStatus(key){status.textContent=(TEXT[lang]||TEXT.en)[key]||key;}
+  function add(role,text){const d=document.createElement("div");d.className="krishi-msg krishi-"+role;const b=document.createElement("div");b.className="krishi-bubble";b.textContent=text;d.append(b);messages.append(d);messages.scrollTop=messages.scrollHeight;}
+  function context(){const c={};try{const w=JSON.parse(localStorage.getItem(WEATHER_KEY));if(w&&w.temp!=null)c.weather={temp:w.temp,humidity:w.humidity,rain:w.rain||0};}catch(_){} return c;}
+  function latestReport(){try{return JSON.parse(sessionStorage.getItem(REPORT_KEY)||"null");}catch(_){return null;}}
+  function localReport(action){const r=latestReport(),t=TEXT[lang]||TEXT.en;if(!r||!r.plantName)return t.noReport;
+    if(r.routingDecision!=="routed")return r.summary||t.noReport;
+    const healthy=r.healthStatus==="healthy", g=r.guidance||{};
+    if(action==="prevention")return `${r.plantName} — ${r.labelName||""}. ${g.available&&g.prevention?g.prevention:(lang==="en"?"Verified prevention advice is not available for this result.":lang==="mr"?"या निकालासाठी पडताळलेली प्रतिबंधक माहिती उपलब्ध नाही.":"इस नतीजे के लिए सत्यापित बचाव की जानकारी उपलब्ध नहीं है।")}`;
+    if(healthy)return lang==="en"?`The uploaded ${r.plantName} leaf was classified as healthy. No disease was identified. Keep checking the crop regularly.`:lang==="mr"?`अपलोड केलेल्या ${r.plantName} पानाचे निरोगी म्हणून वर्गीकरण झाले. रोग आढळला नाही. पिकाची नियमित पाहणी करा.`:`अपलोड की गई ${r.plantName} पत्ती स्वस्थ पाई गई। कोई रोग नहीं पहचाना गया। फसल की नियमित जाँच करती रहें।`;
+    if(!g.available)return lang==="en"?`${r.plantName}: the model predicted ${r.labelName}. Verified symptoms, causes, prevention, and treatment details are not available in the project knowledge base. Please consult a local agriculture expert.`:lang==="mr"?`${r.plantName}: मॉडेलने ${r.labelName} असा अंदाज दिला. या रोगाची पडताळलेली लक्षणे, कारणे, प्रतिबंध आणि उपचार माहिती उपलब्ध नाही. स्थानिक कृषी तज्ज्ञांचा सल्ला घ्या.`:`${r.plantName}: मॉडल ने ${r.labelName} का अनुमान दिया है। सत्यापित लक्षण, कारण, बचाव और उपचार की जानकारी उपलब्ध नहीं है। स्थानीय कृषि विशेषज्ञ से सलाह लें।`;
+    const fields=lang==="en"?[["Symptoms",g.symptoms],["Likely causes",g.causes],["Prevention",g.prevention],["Management",g.treatment]]:lang==="mr"?[["लक्षणे",g.symptoms],["संभाव्य कारणे",g.causes],["प्रतिबंध",g.prevention],["व्यवस्थापन",g.treatment]]:[["लक्षण",g.symptoms],["संभावित कारण",g.causes],["बचाव",g.prevention],["प्रबंधन",g.treatment]];
+    const intro=lang==="en"?`${r.plantName}: the uploaded leaf was predicted to have ${r.labelName}. This means the model found signs matching this disease.`:lang==="mr"?`${r.plantName}: अपलोड केलेल्या पानात ${r.labelName} रोगाची चिन्हे मॉडेलला दिसली. हा मॉडेलचा अंदाज आहे.`:`${r.plantName}: अपलोड की गई पत्ती में ${r.labelName} के लक्षण मॉडल को मिले। यह मॉडल का अनुमान है।`;
+    return [intro,...fields.map(([label,value])=>`${label}: ${value|| (lang==="en"?"Not available in the verified guidance.":lang==="mr"?"पडताळलेल्या माहितीत उपलब्ध नाही.":"सत्यापित जानकारी में उपलब्ध नहीं है।")}`)].join("\n");
   }
-  head("link", { rel: "stylesheet", href: "css/v3.css" });
-  head("link", { rel: "manifest", href: "manifest.webmanifest" });
-  head("link", { rel: "icon", type: "image/svg+xml", href: "data/icon.svg" });
-  head("link", { rel: "apple-touch-icon", href: "data/icon-512.png" });
-  head("meta", { name: "theme-color", content: "#15643a" });
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  function speak(text){if(!speakerOn){status.textContent=VOICE_STATUS[lang].enable;return;}if(!voiceController){status.textContent=VOICE_STATUS[lang].failed;return;}if(listening)stopListening();const safe=String(text||"").split("\n").filter(line=>!/(model[_ ]?(id|version)|confidence|inference_ms|plant_id|label_id)/i.test(line)).join("\n");void voiceController.speak(safe,lang);}
+  function stopListening(){if(recognition){try{recognition.stop();}catch(_){} }listening=false;mic.classList.remove("listening");mic.textContent="🎙";mic.setAttribute("aria-label","Start voice input");}
+  function startListening(){if(listening){stopListening();return;}if(!SR){sayStatus("unavailable");return;}if(voiceController)voiceController.stop();
+    recognition=new SR();recognition.lang=LOCALE[lang];recognition.interimResults=false;recognition.maxAlternatives=1;listening=true;mic.classList.add("listening");mic.textContent="■";mic.setAttribute("aria-label","Stop listening");sayStatus("listen");
+    recognition.onresult=e=>{const spoken=e.results&&e.results[0]&&e.results[0][0]?e.results[0][0].transcript.trim():"";sayStatus("processing");if(spoken){input.value=spoken;input.focus();sayStatus("");}else sayStatus("empty");};
+    recognition.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")sayStatus("denied");else if(e.error==="audio-capture"||e.error==="network")sayStatus("unavailable");else if(e.error==="no-speech")sayStatus("empty");};
+    recognition.onend=()=>{listening=false;mic.classList.remove("listening");mic.textContent="🎙";mic.setAttribute("aria-label","Start voice input");};
+    try{recognition.start();}catch(_){stopListening();sayStatus("unavailable");}
   }
-
-  /* ---------- state ---------- */
-  let lang = localStorage.getItem(LANG_KEY) || "en";
-  if (!VOICE[lang]) lang = "en";
-  let speakerOn = localStorage.getItem(SPEAKER_KEY) === "1";
-  let greeted = false, listening = false, llmOn = false;
-  const history = []; // [{role, text}] — last 6 turns sent to backend for context
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  /* ---------- DOM ---------- */
-  const fab = document.createElement("button");
-  fab.id = "krishi-fab"; fab.type = "button"; fab.setAttribute("aria-label", "Krishi Saathi assistant");
-  fab.innerHTML = '<span class="krishi-fab-emoji">🌾</span><span class="krishi-fab-label">Krishi Saathi</span>';
-  document.body.appendChild(fab);
-
-  const panel = document.createElement("div");
-  panel.id = "krishi-panel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Krishi Saathi assistant"); panel.hidden = true;
-  panel.innerHTML = `
-    <div class="krishi-head">
-      <div class="krishi-title"><span>🌾</span><div><strong>Krishi Saathi</strong><span id="krishi-llm" class="krishi-llm-badge" hidden>✨ Gemini</span><small id="krishi-sub">AI farming assistant</small></div></div>
-      <div class="krishi-head-tools">
-        <select id="krishi-lang" aria-label="Language"></select>
-        <button type="button" id="krishi-speak" class="krishi-icon-btn" title="Voice replies" aria-label="Toggle voice replies">🔊</button>
-        <button type="button" id="krishi-close" class="krishi-icon-btn" aria-label="Close assistant">✕</button>
-      </div>
-    </div>
-    <div id="krishi-messages" class="krishi-messages" aria-live="polite"></div>
-    <div id="krishi-chips" class="krishi-chips"></div>
-    <div class="krishi-input-row">
-      <button type="button" id="krishi-mic" class="krishi-icon-btn krishi-mic" title="Speak" aria-label="Speak your question" hidden>🎙️</button>
-      <textarea id="krishi-input" rows="1" placeholder="Ask about a crop disease…" aria-label="Type your question"></textarea>
-      <button type="button" id="krishi-send" class="krishi-send" aria-label="Send">➤</button>
-    </div>`;
-  document.body.appendChild(panel);
-
-  const $ = id => document.getElementById(id);
-  const messagesEl = $("krishi-messages"), chipsEl = $("krishi-chips"), input = $("krishi-input");
-  const langSel = $("krishi-lang"), micBtn = $("krishi-mic"), speakBtn = $("krishi-speak"), sendBtn = $("krishi-send");
-
-  LANGS.forEach(l => { const o = document.createElement("option"); o.value = l.code; o.textContent = l.name; if (l.code === lang) o.selected = true; langSel.appendChild(o); });
-  if (SR) micBtn.hidden = false;
-  speakBtn.textContent = speakerOn ? "🔊" : "🔈";
-  speakBtn.classList.toggle("is-on", speakerOn);
-
-  /* ---------- helpers ---------- */
-  function buildContext() {
-    const ctx = {};
-    try { const h = JSON.parse(localStorage.getItem(HIST_KEY)) || []; if (Array.isArray(h) && h.length) { const s = h[0]; ctx.crop = s.crop; ctx.disease = s.disease; ctx.severity = s.severity; } } catch (e) {}
-    try { const w = JSON.parse(localStorage.getItem(WEATHER_KEY)); if (w && w.temp != null) ctx.weather = { temp: w.temp, humidity: w.humidity, rain: w.rain || 0 }; } catch (e) {}
-    return ctx;
+  async function send(text){text=(text||"").trim();if(!text)return;if(listening)stopListening();if(voiceController)voiceController.stop();add("user",text);input.value="";status.textContent="";const wait=document.createElement("div");wait.className="krishi-msg krishi-bot krishi-wait";wait.textContent="…";messages.append(wait);
+    const ctx=context();const report=latestReport();if(report)ctx.latest_disease_report=report;
+    try{const response=await fetch(`${BACKEND}/chat`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,lang,context:ctx}),signal:AbortSignal.timeout(25000)});if(!response.ok)throw Error();const data=await response.json();latestReply=data.reply||"";
+      if(text===ASK.weather&&ctx.weather){const w=ctx.weather;const now=lang==="en"?`Saved local weather: ${w.temp}°C, humidity ${w.humidity??"unknown"}%, rain ${w.rain} mm.\n`:lang==="mr"?`नोंदवलेले स्थानिक हवामान: ${w.temp}°C, आर्द्रता ${w.humidity??"माहिती नाही"}%, पाऊस ${w.rain} मिमी.\n`:`दर्ज किया गया स्थानीय मौसम: ${w.temp}°C, नमी ${w.humidity??"उपलब्ध नहीं"}%, बारिश ${w.rain} मिमी।\n`;latestReply=now+latestReply;}
+      wait.remove();add("bot",latestReply);speak(latestReply);}
+    catch(_){wait.remove();latestReply=lang==="en"?"I’m offline right now. Please check that the Krishi Saathi service is running.":lang==="mr"?"मी सध्या ऑफलाइन आहे. कृषी साथी सेवा सुरू आहे का ते तपासा.":"मैं अभी ऑफ़लाइन हूँ। कृपया कृषि साथी सेवा चालू है या नहीं, जाँचें।";add("bot",latestReply);speak(latestReply);}
   }
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-  function scrollDown() { messagesEl.scrollTop = messagesEl.scrollHeight; }
-  function addBubble(role, text) {
-    const d = document.createElement("div");
-    d.className = "krishi-msg " + (role === "user" ? "krishi-user" : "krishi-bot");
-    d.innerHTML = `<div class="krishi-bubble">${esc(text).replace(/\n/g, "<br>")}</div>`;
-    messagesEl.appendChild(d); scrollDown(); return d;
-  }
-  function typing() { const d = document.createElement("div"); d.className = "krishi-msg krishi-bot"; d.id = "krishi-typing"; d.innerHTML = '<div class="krishi-bubble krishi-typing"><span></span><span></span><span></span></div>'; messagesEl.appendChild(d); scrollDown(); }
-  function clearTyping() { const t = $("krishi-typing"); if (t) t.remove(); }
-
-  /* ---------- voice ---------- */
-  function pickVoice(code) {
-    const vs = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
-    return vs.find(v => v.lang && v.lang.toLowerCase().startsWith(code.slice(0, 2).toLowerCase())) || vs.find(v => v.lang === code) || null;
-  }
-  function speak(text) {
-    if (!speakerOn || !("speechSynthesis" in window)) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text.replace(/[⚠️•]/g, ""));
-    u.lang = VOICE[lang] || "en-IN"; const v = pickVoice(u.lang); if (v) u.voice = v;
-    u.rate = 0.96; speechSynthesis.speak(u);
-  }
-  function startVoice() {
-    if (!SR) return;
-    if (listening) return;
-    const r = new SR(); r.lang = VOICE[lang] || "en-IN"; r.interimResults = false; r.maxAlternatives = 1;
-    listening = true; micBtn.classList.add("listening");
-    r.onresult = e => { const t = e.results[0][0].transcript; input.value = t; input.focus(); send(t); };
-    r.onerror = () => {}; r.onend = () => { listening = false; micBtn.classList.remove("listening"); };
-    r.start();
-  }
-
-  /* ---------- conversation ---------- */
-  async function callBackend(text) {
-    try {
-      const r = await fetch(`${BACKEND}/chat`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, lang, context: { ...buildContext(), history: history.slice(-6) } }),
-        signal: AbortSignal.timeout(12000),
-      });
-      if (!r.ok) throw new Error(String(r.status));
-      return await r.json();
-    } catch (e) { return { reply: OFFLINE[lang] || OFFLINE.en, intent: "offline", voice: VOICE[lang] }; }
-  }
-  async function send(text) {
-    text = (text || "").trim();
-    if (!text) return;
-    addBubble("user", text); input.value = ""; input.style.height = ""; typing();
-    const d = await callBackend(text);
-    clearTyping(); addBubble("bot", d.reply || ""); speak(d.reply || "");
-    // keep last 6 turns for context
-    history.push({ role: "user", text }); history.push({ role: "bot", text: d.reply || "" });
-    if (history.length > 12) history.splice(0, 2);
-  }
-  function renderChips() {
-    chipsEl.innerHTML = "";
-    const list = [];
-    if (llmOn) list.push(...(GEN_CHIPS[lang] || GEN_CHIPS.en));
-    list.push(...(CHIPS[lang] || CHIPS.en));
-    try { const h = JSON.parse(localStorage.getItem(HIST_KEY)) || []; if (Array.isArray(h) && h.length) list.unshift([SCAN_CHIP[lang] || SCAN_CHIP.en, "explain my last scan result"]); } catch (e) {}
-    list.forEach(([label, text]) => {
-      const b = document.createElement("button"); b.type = "button"; b.className = "krishi-chip"; b.textContent = label;
-      b.onclick = () => send(text); chipsEl.appendChild(b);
-    });
-  }
-  function open() { panel.hidden = false; fab.classList.add("hide"); input.focus(); if (!greeted) { greeted = true; (async () => { const d = await callBackend("hello"); addBubble("bot", d.reply || ""); })(); } renderChips(); }
-  function close() { panel.hidden = true; fab.classList.remove("hide"); if ("speechSynthesis" in window) speechSynthesis.cancel(); }
-
-  /* ---------- events ---------- */
-  fab.addEventListener("click", () => (panel.hidden ? open() : close()));
-  $("krishi-close").addEventListener("click", close);
-  sendBtn.addEventListener("click", () => send(input.value));
-  input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input.value); } });
-  input.addEventListener("input", () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 120) + "px"; });
-  micBtn.addEventListener("click", startVoice);
-  speakBtn.addEventListener("click", () => { speakerOn = !speakerOn; localStorage.setItem(SPEAKER_KEY, speakerOn ? "1" : "0"); speakBtn.textContent = speakerOn ? "🔊" : "🔈"; speakBtn.classList.toggle("is-on", speakerOn); if (!speakerOn && "speechSynthesis" in window) speechSynthesis.cancel(); });
-  langSel.addEventListener("change", () => {
-    lang = langSel.value; localStorage.setItem(LANG_KEY, lang);
-    input.placeholder = lang === "en" ? "Ask about a crop disease…" : "";
-    renderChips();
-    if (!panel.hidden) { (async () => { const d = await callBackend("hello"); addBubble("bot", d.reply || ""); speak(d.reply || ""); })(); }
-  });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) close(); });
-  if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => pickVoice(VOICE[lang]);
-  (async () => { try { const r = await fetch(`${BACKEND}/chat/status`); const d = await r.json(); if (d && d.llm) { llmOn = true; const b = $("krishi-llm"); if (b) b.hidden = false; renderChips(); } } catch (e) {} })();
-  renderChips();
+  const actions=[["report","report"],["prevention","prevention"],["weather","weather"],["prices","prices"]];
+  async function translateReply(text){if(lang==="en")return text;const response=await fetch(`${BACKEND}/chat/translate`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,lang}),signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error("translation unavailable");return (await response.json()).text;}
+  function renderActions(){const nav=$("krishi-chips");nav.replaceChildren();actions.forEach(([id,label])=>{const b=document.createElement("button");b.type="button";b.className="krishi-chip";b.textContent=TEXT[lang][label];b.onclick=async()=>{if(id==="report"||id==="prevention"){add("user",TEXT[lang][label]);let answer=localReport(id);try{answer=await translateReply(answer);}catch(_){answer=lang==="hi"?"\u0939\u093f\u0902\u0926\u0940 \u0905\u0928\u0941\u0935\u093e\u0926 \u0909\u092a\u0932\u092c\u094d\u0927 \u0928\u0939\u0940\u0902 \u0939\u0948. \u0915\u0943\u092a\u092f\u093e \u092c\u093e\u0926 \u092e\u0947\u0902 \u092a\u0941\u0928\u0903 \u092a\u094d\u0930\u092f\u093e\u0938 \u0915\u0930\u0947\u0902.":"\u092e\u0930\u093e\u0920\u0940 \u0905\u0928\u0941\u0935\u093e\u0926 \u0909\u092a\u0932\u092c\u094d\u0927 \u0928\u093e\u0939\u0940. \u0915\u0943\u092a\u092f\u093e \u0928\u0902\u0924\u0930 \u092a\u0941\u0928\u094d\u0939\u093e \u092a\u094d\u0930\u092f\u0924\u094d\u0928 \u0915\u0930\u093e.";}add("bot",answer);latestReply=answer;speak(answer);}else send(ASK[id]);};nav.append(b);});}
+  function open(){panel.hidden=false;fab.classList.add("hide");input.focus();if(!messages.children.length){latestReply=TEXT[lang].welcome;add("bot",latestReply);speak(latestReply);}}
+  fab.onclick=open;$("krishi-close").onclick=()=>{panel.hidden=true;fab.classList.remove("hide");if(voiceController)voiceController.stop();stopListening();};
+  $("krishi-send").onclick=()=>send(input.value);input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send(input.value);}});
+  mic.onclick=startListening;
+  $("krishi-speak").onclick=()=>{speakerOn=!speakerOn;localStorage.setItem(SPEAKER_KEY,speakerOn?"1":"0");setVoiceControl();if(!speakerOn){if(voiceController)voiceController.stop();status.textContent=VOICE_STATUS[lang].muted;return;}if(latestReply)speak(latestReply);else status.textContent=VOICE_STATUS[lang].ready;};
+  function updateChatLanguage(next){if(!TEXT[next])return;lang=next;langSelect.value=lang;latestReply="";localStorage.setItem(LANG_KEY,lang);input.placeholder=TEXT[lang].placeholder;if(listening)stopListening();if(voiceController)voiceController.stop();setVoiceControl();status.textContent=speakerOn?VOICE_STATUS[lang].ready:VOICE_STATUS[lang].enable;renderActions();}
+  langSelect.onchange=()=>{const next=langSelect.value;if(window.AgriVisionI18n&&window.AgriVisionI18n.getLanguage()!==next)window.AgriVisionI18n.setLanguage(next);else updateChatLanguage(next);};
+  window.addEventListener("agrivision:languagechange",event=>updateChatLanguage(event.detail?.language||"en"));
+  input.placeholder=TEXT[lang].placeholder;renderActions();document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){panel.hidden=true;fab.classList.remove("hide");stopListening();if(voiceController)voiceController.stop();}});
 })();

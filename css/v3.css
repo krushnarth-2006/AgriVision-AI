@@ -5,49 +5,54 @@
   position: fixed; right: 18px; bottom: 18px; z-index: 10000;
   display: inline-flex; align-items: center; gap: 8px;
   padding: 12px 16px 12px 13px; border: none; cursor: pointer;
-  border-radius: 999px; box-shadow: 0 10px 26px rgba(21,100,58,.35);
-  background: linear-gradient(135deg, #1f7a3d, #15643a); color: #fff;
+  border-radius: 999px; box-shadow: 0 10px 26px rgba(18,61,42,.28);
+  background: #123D2A; color: #fff;
   font: 600 15px/1 "Segoe UI", system-ui, sans-serif; transition: transform .15s, opacity .2s;
 }
 #krishi-fab:hover { transform: translateY(-2px); }
 #krishi-fab.hide { opacity: 0; pointer-events: none; transform: scale(.6); }
-.krishi-fab-emoji { font-size: 20px; }
 .krishi-fab-label { letter-spacing: .2px; }
+.krishi-fab-icon { display: inline-grid; width: 22px; height: 22px; place-items: center; flex: 0 0 22px; }
+.krishi-fab-icon svg, .krishi-icon-btn svg, .krishi-send svg { display: block; width: 20px; height: 20px; }
+.krishi-icon-btn svg, .krishi-send svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 560px) { .krishi-fab-label { display: none; } #krishi-fab { padding: 13px; } }
 
 /* ---------- Chat panel ---------- */
-#krishi-panel { position: fixed; right: 18px; bottom: 18px; z-index: 10001; width: min(92vw, 384px);
-  max-height: min(78vh, 640px); display: flex; flex-direction: column; overflow: hidden;
+#krishi-panel { position: fixed; right: 20px; bottom: 20px; z-index: 10001; width: min(94vw, 430px);
+  height: min(78dvh, 650px); max-height: calc(100dvh - 24px); min-height: 360px; display: flex; flex-direction: column; overflow: hidden;
   border-radius: 18px; background: #fff; box-shadow: 0 24px 60px rgba(8,40,20,.32);
   border: 1px solid #e2efe7; animation: krishi-pop .18s ease; }
 @keyframes krishi-pop { from { transform: translateY(12px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
 #krishi-panel[hidden] { display: none; }
 
-.krishi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 12px 14px; background: linear-gradient(135deg, #1f7a3d, #15643a); color: #fff; }
-.krishi-title { display: flex; align-items: center; gap: 10px; }
-.krishi-title span { font-size: 24px; }
-.krishi-title strong { display: block; font-size: 15px; }
-.krishi-llm-badge { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 600; color: #5a4500;
-  background: #ffd34d; padding: 2px 7px; border-radius: 999px; vertical-align: middle; }
-.krishi-title small { font-size: 11px; opacity: .85; }
-.krishi-head-tools { display: flex; align-items: center; gap: 6px; }
+.krishi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0;
+  padding: 12px 14px; background: #123D2A; color: #fff; }
+.krishi-head > strong { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.krishi-title { display: flex; min-width: 0; align-items: center; }
+.krishi-title strong { display: block; font-size: 16px; font-weight: 700; }
+.krishi-head-tools { display: flex; flex: 0 0 auto; align-items: center; gap: 5px; }
 .krishi-head-tools select { border: none; border-radius: 8px; padding: 5px 6px; font-size: 13px;
-  background: rgba(255,255,255,.18); color: #fff; cursor: pointer; }
+  width: 78px; min-width: 0; background: rgba(255,255,255,.18); color: #fff; cursor: pointer; }
 .krishi-head-tools select option { color: #1a1a1a; }
-.krishi-icon-btn { border: none; background: rgba(255,255,255,.16); color: #fff; cursor: pointer;
-  width: 30px; height: 30px; border-radius: 8px; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
-.krishi-icon-btn:hover { background: rgba(255,255,255,.3); }
+.krishi-icon-btn { border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.12); color: #fff; cursor: pointer;
+  min-width: 36px; min-height: 36px; width: 36px; height: 36px; flex: 0 0 36px; padding: 0; border-radius: 9px; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
+.krishi-icon-btn:hover { background: rgba(255,255,255,.24); }
+.krishi-head-tools .krishi-icon-btn { width: 34px; height: 34px; min-width: 34px; min-height: 34px; flex-basis: 34px; }
+.krishi-head-tools .krishi-voice-toggle { width: 36px; height: 36px; min-width: 36px; min-height: 36px; flex-basis: 36px; }
+.krishi-icon-btn:focus-visible, .krishi-head-tools select:focus-visible, .krishi-chip:focus-visible,
+.krishi-send:focus-visible, #krishi-input:focus-visible { outline: 3px solid #ffd34d; outline-offset: 2px; }
+#krishi-close { border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.22); }
+#krishi-close:hover { background: rgba(255,255,255,.34); }
 .krishi-icon-btn.is-on { background: #ffd34d; color: #5a4500; }
 
-.krishi-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
-  background: #f6fbf8; }
-.krishi-msg { display: flex; max-width: 88%; }
+.krishi-messages { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  background: #f5f6ef; }
+.krishi-msg { display: flex; min-width: 0; max-width: 100%; }
 .krishi-user { align-self: flex-end; }
 .krishi-bot { align-self: flex-start; }
-.krishi-bubble { padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.5;
-  white-space: pre-wrap; word-break: break-word; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
-.krishi-user .krishi-bubble { background: #1f7a3d; color: #fff; border-bottom-right-radius: 4px; }
+.krishi-bubble { max-width: 100%; min-width: 0; padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.5;
+  white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.krishi-user .krishi-bubble { background: #217A4B; color: #fff; border-bottom-right-radius: 4px; }
 .krishi-bot .krishi-bubble { background: #fff; color: #22352a; border: 1px solid #e2efe7; border-bottom-left-radius: 4px; }
 
 .krishi-typing { display: inline-flex; gap: 4px; align-items: center; padding: 12px 14px; }
@@ -55,22 +60,27 @@
 .krishi-typing span:nth-child(2) { animation-delay: .15s; } .krishi-typing span:nth-child(3) { animation-delay: .3s; }
 @keyframes krishi-blink { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
 
-.krishi-chips { display: flex; gap: 7px; padding: 8px 12px 0; overflow-x: auto; background: #f6fbf8; }
-.krishi-chip { flex: 0 0 auto; border: 1px solid #cfe6da; background: #eafaf0; color: #15643a;
-  border-radius: 999px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
-.krishi-chip:hover { background: #d8f3e3; }
+.krishi-status { flex: 0 0 auto; min-height: 0; padding: 0 12px; color: #8b332a; background: #f5f6ef; font-size: 12px; }
+.krishi-status:not(:empty) { padding-top: 5px; padding-bottom: 5px; }
+.krishi-chips { flex: 0 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 9px 12px; background: #f5f6ef; border-top: 1px solid #e8eee8; }
+.krishi-chip { min-width: 0; min-height: 52px; height: 100%; border: 1px solid #e1e9e2; background: #e7efe5; color: #123D2A;
+  border-radius: 10px; padding: 8px 10px; font-size: 12px; line-height: 1.35; cursor: pointer; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+.krishi-chip:hover { background: #e1e9e2; }
 
-.krishi-input-row { display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px; border-top: 1px solid #e2efe7; background: #fff; }
-#krishi-input { flex: 1; border: 1px solid #d9e6df; border-radius: 12px; padding: 9px 12px; font-size: 14px;
+.krishi-input-row { flex: 0 0 auto; display: flex; min-width: 0; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid #e1e9e2; background: #fff; }
+#krishi-input { flex: 1; min-width: 0; border: 1px solid #d9e6df; border-radius: 12px; padding: 9px 12px; font-size: 14px;
   resize: none; max-height: 120px; outline: none; font-family: inherit; line-height: 1.4; }
 #krishi-input:focus { border-color: #1f7a3d; box-shadow: 0 0 0 3px rgba(31,122,61,.12); }
-.krishi-send { border: none; background: #1f7a3d; color: #fff; width: 40px; height: 40px; border-radius: 12px;
+.krishi-send { min-width: 40px; min-height: 40px; padding: 0; border: none; background: #217A4B; color: #fff; width: 40px; height: 40px; border-radius: 12px;
   font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-.krishi-send:hover { background: #15643a; }
+.krishi-send:hover { background: #123D2A; }
+.krishi-mic { width: 46px; height: 46px; flex-basis: 46px; color: #15643a; background: #eafaf0; border: 1px solid #cfe6da; font-size: 20px; }
 .krishi-mic.listening { background: #ff5a5a; color: #fff; animation: krishi-pulse 1s infinite; }
+.krishi-send { min-width: 46px; min-height: 46px; width: 46px; height: 46px; flex-basis: 46px; }
+#krishi-input { min-height: 46px; }
 @keyframes krishi-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,90,90,.5); } 50% { box-shadow: 0 0 0 6px rgba(255,90,90,0); } }
 
-@media (max-width: 560px) { #krishi-panel { right: 0; bottom: 0; width: 100vw; max-height: 100vh; border-radius: 0; } }
+@media (max-width: 560px) { #krishi-panel { inset: 8px; width: auto; height: calc(100dvh - 16px); min-height: 0; max-height: none; border-radius: 16px; padding-bottom: env(safe-area-inset-bottom); } }
 
 /* ---------- Disease-region heatmap ---------- */
 .heatmap-card { margin-top: 18px; padding: 14px; border: 1px solid #e2efe7; border-radius: 16px; background: #fafffe; }

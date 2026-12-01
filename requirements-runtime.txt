@@ -1,0 +1,13 @@
+# Runtime-only packages pinned to versions exercised in the local environment.
+# Docker installs the CPU PyTorch wheel separately from the official CPU index.
+fastapi==0.165.0
+uvicorn==0.55.0
+python-multipart==0.0.34
+transformers==5.24.1
+torch==2.15.0
+safetensors==0.8.0
+Pillow==13.0.0
+numpy==2.5.4
+requests==2.34.2
+mlflow==3.18.0
+PyYAML==6.0.4

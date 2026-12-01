@@ -13,5 +13,36 @@ __pycache__/
 
 # Local configuration and test artifacts
 .env
+.env.*
+!.env.example
+.env.docker
 .pytest_cache/
 *.log
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+mlartifacts/
+
+# Model versioning — prediction audit log (large, runtime-generated)
+# model_registry.json IS committed (tracks registered versions)
+data/prediction_log.jsonl
+data/plant_prediction_log.jsonl
+data/local_demo_predictions.jsonl
+data/local-demo-runtime/
+
+# Large agricultural datasets
+data/datasets/
+data/raw/
+data/processed/
+
+# Additional Python virtual environments
+.venv314/
+
+# DVC local cache
+.dvc_storage/
+
+# Python and ML temporary files
+*.tmp
+*.cache
+# Temporary test output
+.chatbot-pytest-output.txt

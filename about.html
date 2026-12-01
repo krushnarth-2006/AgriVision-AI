@@ -1,53 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About | AgriVision AI</title>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123D2A">
+  <title>About | AgriVision AI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/agritech.css?v=i18n-4">
 </head>
 <body>
-<header><nav><h2 class="logo">🌱 AgriVision AI</h2><div><a href="index.html">Home</a><a href="ai.html">AI Detection</a><a href="dashboard.html">Dashboard</a><a href="weather.html">Weather & Risk</a><a href="about.html" class="active">About</a><a href="team.html">Team</a><a href="contact.html">Contact</a></div></nav></header>
+  <header><nav aria-label="Main navigation">
+    <a class="brand-home" href="index.html" aria-label="AgriVision AI home"><h2 class="logo"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-8 0-14 4-14 11a5 5 0 0 0 5 5c7 0 9-8 9-16Z"/><path d="M4 21c2-5 6-8 12-11"/></svg></span>AgriVision AI</h2></a>
+    <div><a href="index.html">Home</a><a href="ai.html">AI Detection</a><a href="dashboard.html">Dashboard</a><a href="weather.html">Weather &amp; Risk</a><a href="about.html" class="active">About</a></div>
+  </nav></header>
+  <main class="about-page">
+    <section class="about-hero">
+      <div class="about-copy"><span class="eyebrow">Project overview</span><h1>Technology shaped around real farming decisions.</h1><p>AgriVision AI is a student-built agricultural technology project combining a plant identification interface, field information and a carefully bounded AI model.</p><p>The current image model identifies plants; it does not identify disease. Disease predictions require an approved crop-specific specialist, and none is currently approved.</p></div>
+      <img src="assets/images/hero-rural-india-farmer.jpg" alt="A farmer standing in a cultivated field in rural Maharashtra" loading="lazy">
+    </section>
 
-<section class="hero">
-  <h1>About AgriVision AI 🌱</h1>
-  <p>AI-powered crop disease detection and smart farming assistance — built for Indian farmers.</p>
-</section>
+    <section class="section-pad" aria-labelledby="problem-title">
+      <div class="section-heading"><span class="eyebrow">Why this project</span><h2 id="problem-title">Agricultural information should be easier to use</h2><p>Farmers often need to combine crop knowledge, field observations and changing local conditions. AgriVision AI brings a few of those information sources into one accessible interface.</p></div>
+      <div class="photo-band"><img src="assets/images/field-farmers.jpg" alt="Farmers tending crops by hand" loading="lazy"><div class="photo-band-copy"><span class="eyebrow">Current product boundary</span><h2>Useful now. Honest about what is still being built.</h2><p>The 17-plant catalogue is broader than the current 14-class plant identifier. The model remains a candidate. The disease router safely reports unsupported when no approved specialist is available.</p></div></div>
+    </section>
 
-<section class="container">
-  <div class="card"><div class="icon">⚠️</div><h2>The Problem</h2>
-    <p>Crop diseases cost Indian farmers billions of rupees every year. By the time a disease is visible to the naked eye, it has already spread across the field. Most small farmers have no access to agricultural experts and rely on guesswork — leading to late treatment, wrong chemicals, and avoidable losses.</p></div>
-  <div class="card"><div class="icon">🤖</div><h2>Our Solution</h2>
-    <p>AgriVision AI lets any farmer photograph a crop leaf and get an instant AI diagnosis — disease name, severity, treatment steps, fertilizer advice, and organic alternatives — in their own language. No internet for the app shell, no technical knowledge required.</p></div>
-  <div class="card"><div class="icon">👁️</div><h2>Vision</h2>
-    <p>A future where every Indian farmer — regardless of education, language, or location — has a pocket agronomist available 24/7, free of charge, that speaks their language and understands their crop.</p></div>
-  <div class="card"><div class="icon">🚀</div><h2>Mission</h2>
-    <p>To reduce crop losses by 30 % through early AI-powered disease detection, multilingual advisory, and weather-based disease risk alerts — starting with wheat, rice, maize, and potato.</p></div>
-</section>
+    <section class="section-pad is-white" aria-labelledby="architecture-title">
+      <div class="page-shell">
+        <div class="section-heading"><span class="eyebrow">How it works</span><h2 id="architecture-title">A small, modular application architecture</h2></div>
+        <div class="architecture-grid">
+          <article class="architecture-card"><h3>Farmer-facing web app</h3><p>Static HTML, CSS and JavaScript pages provide plant image upload, local activity history, weather and a multilingual assistant interface.</p></article>
+          <article class="architecture-card"><h3>FastAPI service</h3><p>Serves the plant-identification endpoint, plant catalogue, weather-risk rules, knowledge base and chat routes.</p></article>
+          <article class="architecture-card"><h3>Plant identifier</h3><p>A locally trained PyTorch CNN returns probabilities for 14 PlantVillage plant classes. Its registry state is candidate and its output is not a disease diagnosis.</p></article>
+          <article class="architecture-card"><h3>Model registry and router</h3><p>Versioned contracts validate model metadata. Disease routing requires an approved specialist model for the exact plant; unsupported requests fail closed.</p></article>
+          <article class="architecture-card"><h3>Weather and guidance</h3><p>Open-Meteo provides forecasts. Local crop-risk rules and the existing knowledge base provide advisory information, not model-based diagnosis.</p></article>
+          <article class="architecture-card"><h3>Experiment workflow</h3><p>DVC and MLflow configuration exists. The current candidate run’s report says MLflow logging failed, and the configured DVC pipeline still targets the legacy ViT workflow.</p></article>
+        </div>
+      </div>
+    </section>
 
-<section class="section">
-  <h2 class="section-title">🛠️ <span>Technology Stack</span></h2>
-  <div class="cards">
-    <div class="feature-card"><h3>🧠 Vision Transformer (ViT)</h3><p>HuggingFace <code>wambugu71/crop_leaf_diseases_vit</code> — classifies leaf images into 9 disease categories across 4 crops with confidence scores.</p></div>
-    <div class="feature-card"><h3>✨ Google Gemini</h3><p>Gemini-powered Krishi Saathi chatbot answers open-ended farming questions in 6 languages with real-time context from the last scan and local weather.</p></div>
-    <div class="feature-card"><h3>⚡ FastAPI + Uvicorn</h3><p>Python backend with async request handling, CORS, input validation, and a demo mode that runs without downloading the model.</p></div>
-    <div class="feature-card"><h3>🌦 Open-Meteo</h3><p>Free, no-key weather API providing live 7-day forecasts, used to compute weather-based disease risk for 8 disease–crop combinations.</p></div>
-    <div class="feature-card"><h3>📱 PWA + Service Worker</h3><p>Installable on Android/iOS home screen, app shell cached offline. Works in rural areas with poor connectivity.</p></div>
-    <div class="feature-card"><h3>🎙 Web Speech API</h3><p>Voice input and output in all 6 languages — farmers can speak their question and hear the answer without typing.</p></div>
-  </div>
-</section>
-
-<section class="section">
-  <h2 class="section-title">📊 <span>What We Detect</span></h2>
-  <div class="cards">
-    <div class="feature-card"><h3>🌾 Wheat</h3><p>Brown Rust (Leaf Rust) · Yellow (Stripe) Rust · Healthy</p></div>
-    <div class="feature-card"><h3>🌽 Corn / Maize</h3><p>Common Rust · Gray Leaf Spot · Northern Leaf Blight · Healthy</p></div>
-    <div class="feature-card"><h3>🥔 Potato</h3><p>Early Blight · Late Blight · Healthy</p></div>
-    <div class="feature-card"><h3>🍚 Rice / Paddy</h3><p>Brown Spot · Leaf Blast · Healthy</p></div>
-  </div>
-</section>
-
-<footer><p>© 2026 AgriVision AI | Smart Agriculture Solution</p></footer>
-<script src="js/chat.js"></script>
+    <section class="section-pad" aria-labelledby="scope-title">
+      <div class="page-shell">
+        <div class="section-heading"><span class="eyebrow">Project scope</span><h2 id="scope-title">17 plants in the canonical catalogue</h2><p>Catalogue membership does not imply AI support. The current plant identifier covers 14 classes; Wheat, Sorghum and Groundnut are not in its output mapping.</p></div>
+        <div class="catalogue-list" aria-label="Canonical 17-plant catalogue">
+          <span>Apple</span><span>Maize</span><span>Soybean</span><span>Potato</span><span>Tomato</span><span>Grapes</span><span>Citrus</span><span>Wheat</span><span>Sorghum</span><span>Groundnut</span><span>Blueberry</span><span>Cherry</span><span>Peach</span><span>Bell Pepper</span><span>Raspberry</span><span>Squash</span><span>Strawberry</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><p>AgriVision AI · Plant identification is not disease diagnosis</p></footer>
+  <script src="js/i18n.js?v=i18n-4"></script><script src="js/chat-voice.js?v=voice-20261130-4"></script><script src="js/chat.js?v=chat-20261201-2"></script>
 </body>
 </html>

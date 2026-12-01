@@ -1,0 +1,13 @@
+dependencies:
+  - pip:
+    - fastapi
+    - uvicorn
+    - python-multipart
+    - pillow
+    - numpy
+    - requests
+    - httpx
+    - mlflow>=3.0
+    - dvc>=3.0
+    - pyyaml
+    - scikit-learn

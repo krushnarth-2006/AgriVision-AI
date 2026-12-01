@@ -1,0 +1,438 @@
+{
+  "registry_schema_version": "1.1.0",
+  "contract_models": [
+    {
+      "model_id": "shared.plant.identifier.plantvillage14",
+      "task_type": "plant_identification",
+      "model_type": "pytorch_state_dict",
+      "plant_id": null,
+      "model_version": "candidate-1",
+      "taxonomy_version": "1.2.0",
+      "plant_classes": [
+        "plant.apple",
+        "plant.maize",
+        "plant.soybean",
+        "plant.potato",
+        "plant.tomato",
+        "plant.grape",
+        "plant.citrus",
+        "plant.blueberry",
+        "plant.cherry",
+        "plant.peach",
+        "plant.bell_pepper",
+        "plant.raspberry",
+        "plant.squash",
+        "plant.strawberry"
+      ],
+      "disease_classes": [],
+      "dataset_version": "PlantVillage-color-9e97599868962bd0079b8db4b7f1efa9185fa1e7-seed-20261129-v1",
+      "metrics": {
+        "result_type": "genuine_model_evaluation",
+        "data_origin": "real_dataset",
+        "synthetic_data": false,
+        "number_of_evaluated_images": 8142,
+        "accuracy": 0.9091132399901743,
+        "macro_precision": 0.8878219147174683,
+        "macro_recall": 0.9122265063561131,
+        "macro_f1": 0.8933662245452749,
+        "per_class": {
+          "plant.apple": {
+            "precision": 0.8012048192771084,
+            "recall": 0.8417721518987342,
+            "f1": 0.8209876543209876,
+            "support": 474
+          },
+          "plant.maize": {
+            "precision": 0.9794168096054888,
+            "recall": 0.9861830742659758,
+            "f1": 0.9827882960413081,
+            "support": 579
+          },
+          "plant.soybean": {
+            "precision": 0.9554317548746518,
+            "recall": 0.8990825688073395,
+            "f1": 0.9264010803511141,
+            "support": 763
+          },
+          "plant.potato": {
+            "precision": 0.7218225419664268,
+            "recall": 0.9347826086956522,
+            "f1": 0.8146143437077131,
+            "support": 322
+          },
+          "plant.tomato": {
+            "precision": 0.9320280753601773,
+            "recall": 0.9268919911829537,
+            "f1": 0.9294529379259532,
+            "support": 2722
+          },
+          "plant.grape": {
+            "precision": 1.0,
+            "recall": 0.7832512315270936,
+            "f1": 0.8784530386740331,
+            "support": 609
+          },
+          "plant.citrus": {
+            "precision": 0.9815043156596794,
+            "recall": 0.9636803874092009,
+            "f1": 0.9725106902871106,
+            "support": 826
+          },
+          "plant.blueberry": {
+            "precision": 0.9105691056910569,
+            "recall": 0.9911504424778761,
+            "f1": 0.9491525423728814,
+            "support": 226
+          },
+          "plant.cherry": {
+            "precision": 0.6204545454545455,
+            "recall": 0.9545454545454546,
+            "f1": 0.7520661157024794,
+            "support": 286
+          },
+          "plant.peach": {
+            "precision": 0.9742120343839542,
+            "recall": 0.8585858585858586,
+            "f1": 0.912751677852349,
+            "support": 396
+          },
+          "plant.bell_pepper": {
+            "precision": 0.916955017301038,
+            "recall": 0.7142857142857143,
+            "f1": 0.803030303030303,
+            "support": 371
+          },
+          "plant.raspberry": {
+            "precision": 0.8142857142857143,
+            "recall": 1.0,
+            "f1": 0.8976377952755905,
+            "support": 57
+          },
+          "plant.squash": {
+            "precision": 0.953405017921147,
+            "recall": 0.9637681159420289,
+            "f1": 0.9585585585585585,
+            "support": 276
+          },
+          "plant.strawberry": {
+            "precision": 0.8682170542635659,
+            "recall": 0.9531914893617022,
+            "f1": 0.9087221095334685,
+            "support": 235
+          }
+        },
+        "evaluation_report": "data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261129_195943/evaluation.json",
+        "evaluation_timestamp": "2026-11-29T15:00:33.626596+00:00"
+      },
+      "checkpoint_location": "data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261129_195943/best_model.pt",
+      "checkpoint_sha256": "b3263233478dba84cf8b58972f0cd2f86f8c0091d2e8363c2689f6f35b3ce658",
+      "mlflow_run_id": "4954bc6e7eda4d3899ba7c1886be4c45",
+      "approval_status": "candidate",
+      "class_mapping_digest": "a06bed2cc8073c3513fc41614fab5c603035a38c9cda5f133f3fde88a3daee7f",
+      "architecture": "AgriVisionSmallCNN-v1",
+      "registered_by": "AgriVision local training run",
+      "lifecycle_history": [
+        {
+          "status": "candidate",
+          "at": "2026-11-29T15:08:00+00:00",
+          "actor": "AgriVision local training run"
+        }
+      ]
+    },
+    {
+      "model_id": "shared.disease.unified.plantvillage9",
+      "task_type": "unified_disease_classification",
+      "model_type": "transformers_image_classifier",
+      "plant_id": null,
+      "model_version": "candidate-20261129T233923Z",
+      "taxonomy_version": "1.2.0",
+      "plant_classes": [],
+      "disease_classes": [
+        "disease.apple.apple_scab",
+        "disease.apple.black_rot",
+        "disease.apple.cedar_apple_rust",
+        "health.apple.healthy",
+        "health.cherry.healthy",
+        "disease.cherry.powdery_mildew",
+        "disease.maize.gray_leaf_spot",
+        "disease.maize.common_rust",
+        "health.maize.healthy",
+        "disease.maize.northern_leaf_blight",
+        "disease.grape.black_rot",
+        "disease.grape.esca_black_measles",
+        "health.grape.healthy",
+        "disease.grape.leaf_blight_isariopsis_leaf_spot",
+        "disease.peach.bacterial_spot",
+        "health.peach.healthy",
+        "disease.bell_pepper.bacterial_spot",
+        "health.bell_pepper.healthy",
+        "disease.potato.early_blight",
+        "health.potato.healthy",
+        "disease.potato.late_blight",
+        "health.strawberry.healthy",
+        "disease.strawberry.leaf_scorch",
+        "disease.tomato.bacterial_spot",
+        "disease.tomato.early_blight",
+        "health.tomato.healthy",
+        "disease.tomato.late_blight",
+        "disease.tomato.leaf_mold",
+        "disease.tomato.septoria_leaf_spot",
+        "disease.tomato.target_spot",
+        "disease.tomato.tomato_mosaic_virus",
+        "disease.tomato.tomato_yellow_leaf_curl_virus"
+      ],
+      "dataset_version": "PlantVillage-color-unified9-c6fb4f1c83b7d159",
+      "metrics": {
+        "result_type": "genuine_model_evaluation",
+        "data_origin": "real_dataset",
+        "synthetic_data": false,
+        "number_of_evaluated_images": 5720,
+        "accuracy": 0.9867132867132867,
+        "macro_precision": 0.9809253282814749,
+        "macro_recall": 0.9838992563446534,
+        "macro_f1": 0.9822811063764527,
+        "evaluation_report": "data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/evaluation_report.json",
+        "best_epoch": 32,
+        "training_seconds": 7120.364385599998,
+        "validation_macro_f1": 0.9842172577290166
+      },
+      "architecture": "AgriVisionUnifiedResNet18Small",
+      "checkpoint_location": "data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/best_model_bundle/model.safetensors",
+      "checkpoint_sha256": "0cef28cad387aefcbd2455de26ed78a439b9da59efd2c2f5700265ec6ed2c787",
+      "model_bundle_location": "data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/best_model_bundle",
+      "mlflow_run_id": "7d559c603c9a473c903125597a80063a",
+      "approval_status": "candidate",
+      "class_mapping_digest": "bd0432e857e77f0623608be5daaa083e4176680efe32fbed0aac9ed036b8d503",
+      "registered_by": "unified_disease_training_pipeline",
+      "manifest_sha256": "c6fb4f1c83b7d1593e55c6cd53344c3f1f171eedd465f41a34382771356a1f1c",
+      "training_config": {
+        "dataset": {
+          "manifest": "data/datasets/agri_vision_20k/unified_disease_proposal/image_manifest.csv",
+          "taxonomy": "data/datasets/agri_vision_20k/unified_disease_proposal/taxonomy_proposal.csv",
+          "source_index": "data/datasets/agri_vision_20k/processed/image_index.csv",
+          "source_revision": "9e97599868962bd0079b8db4b7f1efa9185fa1e7",
+          "expected_splits": {
+            "train": 26714,
+            "validation": 5728,
+            "test": 5720
+          },
+          "excluded_quarantine_rows": 149,
+          "excluded_pest_rows": 1676,
+          "expected_classes": 32
+        },
+        "training": {
+          "seed": 20261129,
+          "image_size": 128,
+          "batch_size": 32,
+          "min_epochs_before_early_stopping": 30,
+          "max_epochs": 40,
+          "early_stopping_patience": 3,
+          "cpu_threads": 6,
+          "num_workers": 0,
+          "learning_rate": 0.0005,
+          "weight_decay": 0.0001,
+          "optimizer": "AdamW",
+          "loss": "square-root inverse-frequency weighted cross entropy",
+          "augmentation": "horizontal_flip+vertical_flip+rotation_15deg+brightness_contrast_color_jitter",
+          "pretrained_weights": false
+        },
+        "model": {
+          "architecture": "AgriVisionUnifiedResNet18Small",
+          "implementation": "transformers.ResNetForImageClassification",
+          "initialization": "random_from_scratch",
+          "embedding_size": 32,
+          "hidden_sizes": [
+            32,
+            64,
+            128,
+            256
+          ],
+          "depths": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "layer_type": "basic"
+        },
+        "mlflow": {
+          "experiment_name": "agrivision-unified-disease-candidates",
+          "tracking_uri": "sqlite:///mlflow.db"
+        }
+      },
+      "lifecycle_history": [
+        {
+          "status": "candidate",
+          "at": "2026-11-29T23:39:28+00:00",
+          "actor": "unified_disease_training_pipeline"
+        }
+      ]
+    },
+    {
+      "model_id": "shared.plant.identifier.plantvillage14",
+      "task_type": "plant_identification",
+      "model_type": "pytorch_state_dict",
+      "plant_id": null,
+      "model_version": "candidate-2",
+      "taxonomy_version": "1.2.0",
+      "plant_classes": [
+        "plant.apple",
+        "plant.maize",
+        "plant.soybean",
+        "plant.potato",
+        "plant.tomato",
+        "plant.grape",
+        "plant.citrus",
+        "plant.blueberry",
+        "plant.cherry",
+        "plant.peach",
+        "plant.bell_pepper",
+        "plant.raspberry",
+        "plant.squash",
+        "plant.strawberry"
+      ],
+      "disease_classes": [],
+      "dataset_version": "PlantVillage-color-9e97599868962bd0079b8db4b7f1efa9185fa1e7-seed-20261129-v1",
+      "metrics": {
+        "result_type": "genuine_model_evaluation",
+        "data_origin": "real_dataset",
+        "synthetic_data": false,
+        "number_of_evaluated_images": 8142,
+        "accuracy": 0.9955784819454679,
+        "macro_precision": 0.9939596760548731,
+        "macro_recall": 0.9956769446862239,
+        "macro_f1": 0.9948108259312216,
+        "per_class": {
+          "plant.apple": {
+            "precision": 0.9852631578947368,
+            "recall": 0.9873417721518988,
+            "f1": 0.9863013698630136,
+            "support": 474
+          },
+          "plant.maize": {
+            "precision": 0.9948364888123924,
+            "recall": 0.998272884283247,
+            "f1": 0.996551724137931,
+            "support": 579
+          },
+          "plant.soybean": {
+            "precision": 0.9960681520314548,
+            "recall": 0.9960681520314548,
+            "f1": 0.9960681520314548,
+            "support": 763
+          },
+          "plant.potato": {
+            "precision": 0.9907692307692307,
+            "recall": 1.0,
+            "f1": 0.9953632148377125,
+            "support": 322
+          },
+          "plant.tomato": {
+            "precision": 0.9985250737463127,
+            "recall": 0.9948567229977957,
+            "f1": 0.9966875230033124,
+            "support": 2722
+          },
+          "plant.grape": {
+            "precision": 1.0,
+            "recall": 0.9983579638752053,
+            "f1": 0.9991783073130649,
+            "support": 609
+          },
+          "plant.citrus": {
+            "precision": 0.9951807228915662,
+            "recall": 1.0,
+            "f1": 0.9975845410628019,
+            "support": 826
+          },
+          "plant.blueberry": {
+            "precision": 0.9868421052631579,
+            "recall": 0.995575221238938,
+            "f1": 0.9911894273127754,
+            "support": 226
+          },
+          "plant.cherry": {
+            "precision": 0.9964912280701754,
+            "recall": 0.993006993006993,
+            "f1": 0.9947460595446584,
+            "support": 286
+          },
+          "plant.peach": {
+            "precision": 0.9949238578680203,
+            "recall": 0.98989898989899,
+            "f1": 0.9924050632911392,
+            "support": 396
+          },
+          "plant.bell_pepper": {
+            "precision": 1.0,
+            "recall": 0.9946091644204852,
+            "f1": 0.9972972972972973,
+            "support": 371
+          },
+          "plant.raspberry": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 57
+          },
+          "plant.squash": {
+            "precision": 0.989247311827957,
+            "recall": 1.0,
+            "f1": 0.9945945945945946,
+            "support": 276
+          },
+          "plant.strawberry": {
+            "precision": 0.9872881355932204,
+            "recall": 0.9914893617021276,
+            "f1": 0.9893842887473461,
+            "support": 235
+          }
+        },
+        "evaluation_report": "data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261130_054401/evaluation_report.json"
+      },
+      "checkpoint_location": "data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261130_054401/best_model.pt",
+      "checkpoint_sha256": "b8e33607870ed277a79583c78c4c1ef0490377c70b13e23c6628510777d59a4c",
+      "mlflow_run_id": "18652d10940c4b79beb0fba2fd2ec4fc",
+      "approval_status": "candidate",
+      "class_mapping_digest": "a06bed2cc8073c3513fc41614fab5c603035a38c9cda5f133f3fde88a3daee7f",
+      "architecture": "AgriVisionPlantResNet18Small-128-v2",
+      "registered_by": "plant_identifier_candidate2_training_pipeline",
+      "lifecycle_history": [
+        {
+          "status": "candidate",
+          "at": "2026-11-30T08:26:56+00:00",
+          "actor": "plant_identifier_candidate2_training_pipeline"
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "version": "v1.0",
+      "name": "wambugu71/crop_leaf_diseases_vit",
+      "architecture": "Vision Transformer (ViT-base-patch16-224)",
+      "framework": "HuggingFace Transformers + PyTorch",
+      "task": "Crop Leaf Disease Classification",
+      "crops": [
+        "Wheat",
+        "Corn",
+        "Potato",
+        "Rice"
+      ],
+      "classes": 9,
+      "source": "https://huggingface.co/wambugu71/crop_leaf_diseases_vit",
+      "registered_at": "2026-11-16T00:00:00Z",
+      "registered_by": "AI4India Innovators",
+      "changelog": "Initial production model — 9 disease classes across 4 crops.",
+      "active": true,
+      "approval_status": "candidate",
+      "class_mapping_status": "unverified",
+      "class_count_conflict": {
+        "registry": 9,
+        "params_yaml": 13,
+        "demo": 5
+      }
+    }
+  ],
+  "updated_at": "2026-11-30T08:26:56+00:00"
+}

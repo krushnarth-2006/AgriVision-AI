@@ -1,0 +1,13 @@
+FROM nginx:1.27-alpine
+COPY frontend-nginx.conf /etc/nginx/conf.d/default.conf
+WORKDIR /usr/share/nginx/html
+COPY index.html ai.html dashboard.html weather.html about.html team.html contact.html ./
+COPY css/style.css css/v3.css css/agritech.css ./css/
+COPY js/script.js js/chat.js js/i18n.js js/chat-voice.js ./js/
+COPY locales/ ./locales/
+COPY sw.js manifest.webmanifest ./
+COPY assets/images/leaf-detail.jpg assets/images/hero-rural-india-farmer.jpg ./assets/images/
+COPY assets/images/hero-rice-farmers.jpg assets/images/hero-rice-farmers-mobile.jpg ./assets/images/
+COPY assets/images/field-landscape.jpg assets/images/field-farmers.jpg ./assets/images/
+COPY data/market.json data/risk_rules.json data/icon.svg data/icon-192.png data/icon-512.png ./data/
+EXPOSE 80

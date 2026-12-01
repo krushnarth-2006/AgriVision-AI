@@ -1,0 +1,18 @@
+drift:
+  method: population_stability_index
+  psi_warning: 0.10
+  psi_alert: 0.25
+  minimum_production_window: 100
+  maximum_production_window: 5000
+  validation_reference:
+    split: validation
+    sample_count: 512
+    seed: 20261130
+  image_features:
+    - brightness_mean
+    - brightness_std
+    - saturation_mean
+    - edge_energy
+    - aspect_ratio
+  include_raw_images: false
+  performance_requires_verified_labels: true

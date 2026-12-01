@@ -1,0 +1,174 @@
+schema: '2.0'
+stages:
+  validate_plant_identification_dataset:
+    cmd: python -m mlops.datasets.validate_plant_identification
+    deps:
+    - path: data/datasets/agri_vision_20k/plant_identification
+      hash: md5
+      md5: 0d8f425230c3c70185b7740668c9a227.dir
+      size: 71261615
+      nfiles: 28
+    - path: data/datasets/agri_vision_20k/processed
+      hash: md5
+      md5: 10e4aaf2e8002c6fc76872d9770b36b0.dir
+      size: 29218019
+      nfiles: 4
+    - path: data/datasets/agri_vision_20k/raw/plantvillage/data.zip
+      hash: md5
+      md5: c870563e10d0fe13f94870c49137f5a9
+      size: 2184723441
+    - path: data/plants.json
+      hash: md5
+      md5: 4d04837b084e8d09761f3f3a7b6cd7b4
+      size: 6690
+    - path: mlops/datasets/validate_plant_identification.py
+      hash: md5
+      md5: 5f464f4da9f3e35665822b0c9b92744c
+      size: 7158
+    outs:
+    - path: mlops/verification/plant_identification_dataset_validation.json
+      hash: md5
+      md5: a5e8f95c26e57cd39f451539b4cf3be1
+      size: 1837
+  verify_selected_model_lifecycle:
+    cmd: python -m mlops.verification.verify_selected_models
+    deps:
+    - path: backend/disease_taxonomy.py
+      hash: md5
+      md5: 110aad5e1b3392f0de07e683cb39bf98
+      size: 3179
+    - path: backend/model_registry.py
+      hash: md5
+      md5: b48aa8d01b4b480db225839f866de2b7
+      size: 31229
+    - path: backend/plant_taxonomy.py
+      hash: md5
+      md5: ee68347d03b854a3a3baba3701a00c3c
+      size: 7638
+    - path: 
+        data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261130_054401
+      hash: md5
+      md5: 1df1279b28fd439dfeab50a461fe7c38.dir
+      size: 11388601
+      nfiles: 10
+    - path: 
+        data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/best_model_bundle
+      hash: md5
+      md5: b2c4230c7fd8bf12feacf5bc3a64fbd8.dir
+      size: 11272383
+      nfiles: 3
+    - path: 
+        data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/evaluation_report.json
+      hash: md5
+      md5: e532db3a60e73498e12708c67dbf9392
+      size: 17780
+    - path: data/model_registry.json
+      hash: md5
+      md5: 403ec9aaf0e28eadd088c9a9e30930cc
+      size: 16017
+    - path: mlops/config/mlflow_config.py
+      hash: md5
+      md5: 72e7a089dc4c2be8ee2b051e7cf63d8b
+      size: 4149
+    - path: mlops/verification/verify_selected_models.py
+      hash: md5
+      md5: 4066bdae6db6224e6d202e3c23604486
+      size: 8175
+    outs:
+    - path: mlops/verification/selected_model_metrics.json
+      hash: md5
+      md5: b69977d74102fdefcb8188a744d6c8ec
+      size: 193
+    - path: mlops/verification/selected_model_verification.json
+      hash: md5
+      md5: 193d39440b5741b20ce62c2a96628d34
+      size: 8652
+  build_validation_drift_reference:
+    cmd: python -m mlops.monitoring.build_reference
+    deps:
+    - path: backend/disease_taxonomy.py
+      hash: md5
+      md5: 110aad5e1b3392f0de07e683cb39bf98
+      size: 3179
+    - path: backend/drift_monitoring.py
+      hash: md5
+      md5: f2e0513333b36a34b93ef59e51d332ca
+      size: 17865
+    - path: backend/model_contracts.py
+      hash: md5
+      md5: cd7074a696870cd219c16a1f02b38011
+      size: 4717
+    - path: backend/model_registry.py
+      hash: md5
+      md5: b48aa8d01b4b480db225839f866de2b7
+      size: 31229
+    - path: backend/model_router.py
+      hash: md5
+      md5: 16357fd0506ff0e0f860d1bfcb0dbf73
+      size: 28406
+    - path: backend/plant_identifier.py
+      hash: md5
+      md5: 15fdf31531fa0f5a2e7bda211b6877df
+      size: 14441
+    - path: backend/plant_taxonomy.py
+      hash: md5
+      md5: ee68347d03b854a3a3baba3701a00c3c
+      size: 7638
+    - path: 
+        data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261130_054401
+      hash: md5
+      md5: 1df1279b28fd439dfeab50a461fe7c38.dir
+      size: 11388601
+      nfiles: 10
+    - path: data/datasets/agri_vision_20k/plant_identification/validation.csv
+      hash: md5
+      md5: 58ecf0d7c2e0ef964fc63d105aa836ec
+      size: 4560659
+    - path: 
+        data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/best_model_bundle
+      hash: md5
+      md5: b2c4230c7fd8bf12feacf5bc3a64fbd8.dir
+      size: 11272383
+      nfiles: 3
+    - path: 
+        data/datasets/agri_vision_20k/unified_disease_proposal/image_manifest.csv
+      hash: md5
+      md5: 7c6d94006fa27e4f109619eff9a50183
+      size: 25304868
+    - path: data/model_registry.json
+      hash: md5
+      md5: 403ec9aaf0e28eadd088c9a9e30930cc
+      size: 16017
+    - path: mlops/config/monitoring.yaml
+      hash: md5
+      md5: 87ac8bd5e4d362fe08344ef30a466ade
+      size: 429
+    - path: mlops/monitoring/build_reference.py
+      hash: md5
+      md5: cbafdbcf91ceda90ba5447066fdfd994
+      size: 6988
+    outs:
+    - path: mlops/monitoring/selected_models_validation_reference.json
+      hash: md5
+      md5: 232ef7c048876d3623897073e991cf61
+      size: 6747
+  retraining_safety_plan:
+    cmd: python -m mlops.retraining.workflow
+    deps:
+    - path: backend/model_registry.py
+      hash: md5
+      md5: b48aa8d01b4b480db225839f866de2b7
+      size: 31229
+    - path: data/model_registry.json
+      hash: md5
+      md5: 403ec9aaf0e28eadd088c9a9e30930cc
+      size: 16017
+    - path: mlops/retraining/workflow.py
+      hash: md5
+      md5: de719a5af447fe0d2901dc008ede0778
+      size: 8187
+    outs:
+    - path: mlops/retraining/retraining_plan.json
+      hash: md5
+      md5: 2fcff82d67688b0c30e8620e9c5878bc
+      size: 274

@@ -1,0 +1,8 @@
+{
+  "decision": "blocked_no_active_baseline",
+  "training_authorized": false,
+  "reason": "No active approved model is available as a production baseline.",
+  "training_performed": false,
+  "registry_changed": false,
+  "selected_candidate_models_retrained": false
+}

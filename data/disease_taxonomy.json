@@ -1,0 +1,215 @@
+{
+  "taxonomy_version": "1.2.0",
+  "labels": [
+    {
+      "label_id": "disease.wheat.brown_rust_leaf_rust",
+      "plant_id": "plant.wheat",
+      "display_name": "Brown Rust (Leaf Rust)",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "disease.wheat.yellow_stripe_rust",
+      "plant_id": "plant.wheat",
+      "display_name": "Yellow (Stripe) Rust",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "health.wheat.healthy",
+      "plant_id": "plant.wheat",
+      "display_name": "Healthy",
+      "label_type": "healthy"
+    },
+    {
+      "label_id": "disease.maize.common_rust",
+      "plant_id": "plant.maize",
+      "display_name": "Common Rust",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "disease.maize.gray_leaf_spot",
+      "plant_id": "plant.maize",
+      "display_name": "Gray Leaf Spot",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "disease.maize.northern_leaf_blight",
+      "plant_id": "plant.maize",
+      "display_name": "Northern Leaf Blight",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "health.maize.healthy",
+      "plant_id": "plant.maize",
+      "display_name": "Healthy",
+      "label_type": "healthy"
+    },
+    {
+      "label_id": "disease.potato.early_blight",
+      "plant_id": "plant.potato",
+      "display_name": "Early Blight",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "disease.potato.late_blight",
+      "plant_id": "plant.potato",
+      "display_name": "Late Blight",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "health.potato.healthy",
+      "plant_id": "plant.potato",
+      "display_name": "Healthy",
+      "label_type": "healthy"
+    },
+    {
+      "label_id": "disease.apple.apple_scab",
+      "plant_id": "plant.apple",
+      "display_name": "Apple Scab",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "disease.apple.black_rot",
+      "plant_id": "plant.apple",
+      "display_name": "Black Rot",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "disease.apple.cedar_apple_rust",
+      "plant_id": "plant.apple",
+      "display_name": "Cedar Apple Rust",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "health.apple.healthy",
+      "plant_id": "plant.apple",
+      "display_name": "Healthy",
+      "label_type": "healthy"
+    },
+    {
+      "label_id": "health.cherry.healthy",
+      "plant_id": "plant.cherry",
+      "display_name": "Healthy",
+      "label_type": "healthy"
+    },
+    {
+      "label_id": "disease.cherry.powdery_mildew",
+      "plant_id": "plant.cherry",
+      "display_name": "Powdery Mildew",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "disease.grape.black_rot",
+      "plant_id": "plant.grape",
+      "display_name": "Black Rot",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "disease.grape.esca_black_measles",
+      "plant_id": "plant.grape",
+      "display_name": "Esca (Black Measles)",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "health.grape.healthy",
+      "plant_id": "plant.grape",
+      "display_name": "Healthy",
+      "label_type": "healthy"
+    },
+    {
+      "label_id": "disease.grape.leaf_blight_isariopsis_leaf_spot",
+      "plant_id": "plant.grape",
+      "display_name": "Leaf Blight (Isariopsis Leaf Spot)",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "disease.peach.bacterial_spot",
+      "plant_id": "plant.peach",
+      "display_name": "Bacterial Spot",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "health.peach.healthy",
+      "plant_id": "plant.peach",
+      "display_name": "Healthy",
+      "label_type": "healthy"
+    },
+    {
+      "label_id": "disease.bell_pepper.bacterial_spot",
+      "plant_id": "plant.bell_pepper",
+      "display_name": "Bacterial Spot",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "health.bell_pepper.healthy",
+      "plant_id": "plant.bell_pepper",
+      "display_name": "Healthy",
+      "label_type": "healthy"
+    },
+    {
+      "label_id": "health.strawberry.healthy",
+      "plant_id": "plant.strawberry",
+      "display_name": "Healthy",
+      "label_type": "healthy"
+    },
+    {
+      "label_id": "disease.strawberry.leaf_scorch",
+      "plant_id": "plant.strawberry",
+      "display_name": "Leaf Scorch",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "disease.tomato.bacterial_spot",
+      "plant_id": "plant.tomato",
+      "display_name": "Bacterial Spot",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "disease.tomato.early_blight",
+      "plant_id": "plant.tomato",
+      "display_name": "Early Blight",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "health.tomato.healthy",
+      "plant_id": "plant.tomato",
+      "display_name": "Healthy",
+      "label_type": "healthy"
+    },
+    {
+      "label_id": "disease.tomato.late_blight",
+      "plant_id": "plant.tomato",
+      "display_name": "Late Blight",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "disease.tomato.leaf_mold",
+      "plant_id": "plant.tomato",
+      "display_name": "Leaf Mold",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "disease.tomato.septoria_leaf_spot",
+      "plant_id": "plant.tomato",
+      "display_name": "Septoria Leaf Spot",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "disease.tomato.target_spot",
+      "plant_id": "plant.tomato",
+      "display_name": "Target Spot",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "disease.tomato.tomato_mosaic_virus",
+      "plant_id": "plant.tomato",
+      "display_name": "Tomato Mosaic Virus",
+      "label_type": "disease"
+    },
+    {
+      "label_id": "disease.tomato.tomato_yellow_leaf_curl_virus",
+      "plant_id": "plant.tomato",
+      "display_name": "Tomato Yellow Leaf Curl Virus",
+      "label_type": "disease"
+    }
+  ]
+}

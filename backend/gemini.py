@@ -48,7 +48,7 @@ def _system(lang_name, grounding):
         "• Pest scouting, irrigation timing, sowing and harvest seasons\n"
         "• Soil health, compost, water management\n"
         "• Government farmer schemes (PM-KISAN, Fasal Bima, soil health card, KCC, etc.)\n"
-        "• Supported crops in this app: Wheat, Corn (Maize), Potato, Rice.\n\n"
+        "• Active plant catalogue: Apple, Maize, Soybean, Potato, Tomato, Grapes, Citrus, Wheat, Sorghum, Groundnut, Blueberry, Cherry, Peach, Bell Pepper, Raspberry, Squash, Strawberry. Catalogue membership is not model support; no model is currently AI-approved.\n\n"
         "Safety rules:\n"
         "• Never give exact pesticide dosages. Always say: confirm with the product label and your local "
         "Krishi Vigyan Kendra or agriculture officer.\n"

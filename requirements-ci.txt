@@ -1,0 +1,12 @@
+# Minimal, pinned dependencies for syntax, API, and artifact-independent tests.
+# Python target is 3.12, matching the application container runtime.
+fastapi==0.165.0
+httpx==0.29.0
+numpy==2.5.4
+Pillow==13.0.0
+pytest==9.2.0
+python-multipart==0.0.34
+PyYAML==6.0.4
+requests==2.34.2
+scikit-learn==1.9.1
+uvicorn==0.55.0

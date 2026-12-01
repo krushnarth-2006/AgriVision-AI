@@ -1,10 +1,9 @@
-"""Krishi Saathi - multilingual farmer assistant (no external API needed).
+"""Krishi Saathi intent and knowledge engine.
 
 Intent + entity matching over the disease knowledge base, weather-risk rules and
-sample market data. Replies are localised at the conversational layer in 6 languages
-(English, Hindi, Marathi, Bengali, Tamil, Telugu); disease detail is served from the
-knowledge base (English + Hindi). An LLM can be plugged in later by setting
-AGRIVISION_LLM_KEY (see _llm_reply); the app works fully offline without it.
+sample market data. English responses are local. Hindi and Marathi responses pass
+through backend translation before the API returns them; the API fails closed with
+a localized notice when translation is not configured. Gemini remains optional.
 """
 import json
 import os
@@ -13,13 +12,14 @@ from pathlib import Path
 
 from knowledge import K, weather_risk
 import gemini
+from plant_taxonomy import resolve_plant_id
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 MARKET = DATA / "market.json"
 
-LANGS = ["en", "hi", "mr", "bn", "ta", "te"]
-LANG_NAMES = {"en": "English", "hi": "हिन्दी", "mr": "मराठी", "bn": "বাংলা", "ta": "தமிழ்", "te": "తెలుగు"}
-VOICE_LANG = {"en": "en-IN", "hi": "hi-IN", "mr": "mr-IN", "bn": "bn-IN", "ta": "ta-IN", "te": "te-IN"}
+LANGS = ["en", "mr", "hi"]
+LANG_NAMES = {"en": "English", "hi": "हिन्दी", "mr": "मराठी"}
+VOICE_LANG = {"en": "en-IN", "hi": "hi-IN", "mr": "mr-IN"}
 
 SEVERITY_WORD = {
     "en": {0: "None", 1: "Low", 2: "Moderate", 3: "High"},
@@ -38,26 +38,23 @@ LEVEL_WORD = {
     "te": {"High": "ఎక్కువ", "Moderate": "మధ్యమ", "Low": "తక్కువ"},
 }
 CROP_NAME = {
-    "en": {"Wheat": "Wheat", "Corn": "Corn", "Potato": "Potato", "Rice": "Rice"},
-    "hi": {"Wheat": "गेहूं", "Corn": "मक्का", "Potato": "आलू", "Rice": "धान"},
-    "mr": {"Wheat": "गहू", "Corn": "मका", "Potato": "बटाटा", "Rice": "तांदूळ"},
-    "bn": {"Wheat": "গম", "Corn": "ভুট্টা", "Potato": "আলু", "Rice": "ধান"},
-    "ta": {"Wheat": "கோதுமை", "Corn": "மக்காச்சோளம்", "Potato": "உருளைக்கிழங்கு", "Rice": "நெல்"},
-    "te": {"Wheat": "గోధుమ", "Corn": "మొక్కజొన్న", "Potato": "బంగాళదుంప", "Rice": "వరి"},
+    "en": {"Wheat": "Wheat", "Corn": "Corn", "Potato": "Potato"},
+    "hi": {"Wheat": "गेहूं", "Corn": "मक्का", "Potato": "आलू"},
+    "mr": {"Wheat": "गहू", "Corn": "मका", "Potato": "बटाटा"},
+    "bn": {"Wheat": "গম", "Corn": "ভুট্টা", "Potato": "আলু"},
+    "ta": {"Wheat": "கோதுமை", "Corn": "மக்காச்சோளம்", "Potato": "உருளைக்கிழங்கு"},
+    "te": {"Wheat": "గోధుమ", "Corn": "మొక్కజొన్న", "Potato": "బంగాళదుంప"},
 }
 CROP_SYNONYMS = {
     "Wheat": ["wheat", "गेहूं", "गेहूँ"],
     "Corn": ["corn", "maize", "मक्का", "मक्के"],
     "Potato": ["potato", "आलू"],
-    "Rice": ["rice", "paddy", "धान", "चावल", "dhan"],
 }
 SYNONYMS = {
     "potatolateblight": ["late blight", "पछेती झुलसा", "blight"],
     "potatoearlyblight": ["early blight", "अगेती झुलसा", "blight"],
     "wheatyellowrust": ["yellow rust", "stripe rust", "पीला रतुआ", "rust"],
     "wheatbrownrust": ["brown rust", "leaf rust", "भूरा रतुआ", "rust"],
-    "riceleafblast": ["leaf blast", "blast", "झोंका", "झोंका रोग"],
-    "ricebrownspot": ["brown spot", "भूरा धब्बा"],
     "corncommonrust": ["common rust", "सामान्य रतुआ", "rust"],
     "corngrayleafspot": ["gray leaf spot", "grey leaf spot", "ग्रे लीफ स्पॉट"],
     "cornnorthernleafblight": ["northern leaf blight", "उत्तरी पत्ती झुलसा"],
@@ -109,19 +106,19 @@ LABELS = {
 T = {
     "en": {
         "greeting": "Namaste! I'm Krishi Saathi, your farming assistant. Ask me about crop diseases, treatment, prevention, today's disease risk, or market prices.",
-        "help": "I can help with:\n• Identify & explain a disease and its symptoms\n• Treatment (chemical + organic) and prevention\n• Weather-based disease risk for your area\n• Sample crop prices and sowing/harvest calendar\n• Supported crops: Wheat, Corn, Potato, Rice\nTry: \"treatment for late blight\" or tap a suggestion.",
+        "help": "I can answer general farming questions and provide existing crop guidance. The active catalogue has 17 plants, but catalogue membership is not AI support; no disease model is currently approved.\nTry: \"treatment for late blight\" or tap a suggestion.",
         "thanks": "You're welcome! Wishing you a healthy harvest. 🌾",
         "fallback": "I'm not sure I understood. Ask about a disease (e.g. late blight, yellow rust, leaf blast), its treatment, prevention, today's disease risk, or prices.",
         "ask_disease": "Which crop or disease would you like to know about? For example: late blight, yellow rust, brown rust, leaf blast, brown spot, common rust, gray leaf spot.",
-        "ask_crop": "Which crop? I can advise on Wheat, Corn, Potato and Rice sowing and harvest timing.",
-        "no_disease": "I couldn't find that disease. I support Wheat (brown/yellow rust), Corn (common rust, gray leaf spot, northern leaf blight), Potato (early/late blight), Rice (leaf blast, brown spot).",
+        "ask_crop": "Which crop? Existing sowing-calendar guidance is available for Wheat, Corn and Potato.",
+        "no_disease": "No AI-approved disease model is currently available. I can still provide existing farmer guidance for supported knowledge-base entries.",
         "clarify": "Did you mean: {names}? Please specify one so I can advise accurately.",
         "weather_none": "I don't have your local weather yet. Open the Weather & Risk page, load your location or a city, then ask me again.",
         "weather_low": "Current weather shows low disease risk. Keep scouting your fields weekly.",
         "weather_intro": "Based on your saved weather, disease risk:",
         "market_intro": "Sample crop prices (₹/quintal):",
         "market_note": "These are sample indicative prices for demonstration. Connect Agmarknet/eNAM for live mandi rates.",
-        "list_crops": "AgriVision AI detects diseases in: 🌾 Wheat, 🌽 Corn, 🥔 Potato, 🍚 Rice. I can advise on all of these.",
+        "list_crops": "The active catalogue contains Apple, Maize (Corn), Soybean, Potato, Tomato, Grapes, Citrus, Wheat, Sorghum, Groundnut, Blueberry, Cherry, Peach, Bell Pepper, Raspberry, Squash and Strawberry. This catalogue does not imply AI support; no model is currently AI-approved.",
         "last_scan_none": "Analyze a leaf image first, then I can explain its result and treatment.",
         "note_en": "Detailed advice is shown in English. You can switch the language to English or हिन्दी anytime.",
         "cal_intro": "Crop calendar:",
@@ -130,12 +127,12 @@ T = {
     },
     "hi": {
         "greeting": "नमस्ते! मैं कृषि साथी हूँ, आपकी कृषि सहायक। फसल रोग, इलाज, रोकथाम, आज का रोग जोखिम या बाजार भाव के बारे में पूछें।",
-        "help": "मैं ये कर सकता हूँ:\n• रोग की पहचान व लक्षण बताना\n• इलाज (रासायनिक + जैविक) और रोकथाम\n• आपके क्षेत्र के मौसम आधारित रोग जोखिम\n• नमूना बाजार भाव व बुवाई/कटाई कैलेंडर\n• समर्थित फसलें: गेहूं, मक्का, आलू, धान\nपूछें: \"पछेती झुलसे का इलाज\" या सुझाव चुनें।",
+        "help": "मैं ये कर सकती हूँ:\n• रोग की पहचान व लक्षण बताना\n• इलाज (रासायनिक + जैविक) और रोकथाम\n• आपके क्षेत्र के मौसम आधारित रोग जोखिम\n• नमूना बाजार भाव व बुवाई/कटाई कैलेंडर\n• समर्थित फसलें: गेहूं, मक्का, आलू, धान\nपूछें: \"पछेती झुलसे का इलाज\" या सुझाव चुनें।",
         "thanks": "धन्यवाद! आपकी फसल अच्छी हो। 🌾",
-        "fallback": "मैं समझ नहीं पाया। किसी रोग (जैसे पछेती झुलसा, पीला रतुआ, झोंका रोग), इलाज, रोकथाम, आज का मौसम जोखिम या भाव के बारे में पूछें।",
+        "fallback": "मैं समझ नहीं पाई। किसी रोग (जैसे पछेती झुलसा, पीला रतुआ, झोंका रोग), इलाज, रोकथाम, आज का मौसम जोखिम या भाव के बारे में पूछें।",
         "ask_disease": "आप किस फसल या रोग के बारे में जानना चाहते हैं? जैसे: पछेती झुलसा, पीला रतुआ, भूरा रतुआ, झोंका रोग, भूरा धब्बा, सामान्य रतुआ, ग्रे लीफ स्पॉट।",
-        "ask_crop": "किस फसल के लिए? गेहूं, मक्का, आलू और धान की बुवाई व कटाई का समय बता सकता हूँ।",
-        "no_disease": "यह रोग नहीं मिला। मैं गेहूं (भूरा/पीला रतुआ), मक्का (सामान्य रतुआ, ग्रे लीफ स्पॉट, उत्तरी पत्ती झुलसा), आलू (अगेती/पछेती झुलसा), धान (झोंका रोग, भूरा धब्बा) में सलाह दे सकता हूँ।",
+        "ask_crop": "किस फसल के लिए? गेहूं, मक्का, आलू और धान की बुवाई व कटाई का समय बता सकती हूँ।",
+        "no_disease": "यह रोग नहीं मिला। मैं गेहूं (भूरा/पीला रतुआ), मक्का (सामान्य रतुआ, ग्रे लीफ स्पॉट, उत्तरी पत्ती झुलसा), आलू (अगेती/पछेती झुलसा), धान (झोंका रोग, भूरा धब्बा) में सलाह दे सकती हूँ।",
         "clarify": "क्या आप मतलब: {names}? कृपया एक बताएं ताकि मैं सही सलाह दे सकूँ।",
         "weather_none": "आपका स्थानीय मौसम अभी नहीं है। मौसम और जोखिम पेज खोलकर स्थान/शहर लोड करें, फिर पूछें।",
         "weather_low": "वर्तमान मौसम में रोग जोखिम कम है। साप्ताहिक निगरानी रखें।",
@@ -143,7 +140,7 @@ T = {
         "market_intro": "नमूना फसल भाव (₹/क्विंटल):",
         "market_note": "ये प्रदर्शन के लिए नमूना भाव हैं। वास्तविक दरों के लिए Agmarknet/eNAM जोड़ें।",
         "list_crops": "AgriVision AI इन फसलों के रोग पहचानता है: 🌾 गेहूं, 🌽 मक्का, 🥔 आलू, 🍚 धान। इन सभी पर मैं सलाह दे सकता हूँ।",
-        "last_scan_none": "पहले पत्ती की फोटो जांचें, फिर मैं उसका परिणाम और इलाज बता सकता हूँ।",
+        "last_scan_none": "पहले पत्ती की फोटो जांचें, फिर मैं उसका परिणाम और इलाज बता सकती हूँ।",
         "note_en": "",
         "cal_intro": "फसल कैलेंडर:",
         "disclaimer": "⚠️ यह केवल AI जांच है - किसी भी उपचार से पहले स्थानीय कृषि विशेषज्ञ / कृषि विज्ञान केंद्र से पुष्टि करें।",
@@ -324,7 +321,8 @@ def find_disease(message):
     raw = message or ""
     best = []
     for key, info in K.items():
-        if key == "invalid" or info["crop"] == "Unknown" or info["severity"] == 0:
+        if (key == "invalid" or info["crop"] == "Unknown" or info["severity"] == 0
+                or resolve_plant_id(info["crop"]) is None):
             continue
         aliases = list(SYNONYMS.get(key, []))
         if info["name"] and info["name"].lower() not in aliases:
@@ -436,11 +434,11 @@ def _market_summary():
 def _grounding(lang, context):
     """Compact grounding context passed to Gemini: supported crops, the AgriVision
     disease knowledge base, sample market prices, and the farmer's current context."""
-    parts = ["AgriVision AI detects crop leaf diseases in Wheat, Corn (Maize), Potato and Rice "
-             "(currently in demo mode unless the real ViT model is loaded)."]
+    parts = ["The active AgriVision catalogue contains 17 plants. No disease model is currently AI-approved. "
+             "Do not claim plant disease detection support based on catalogue membership or demo predictions."]
     kb = []
     for key, info in K.items():
-        if key == "invalid" or info["crop"] == "Unknown" or info["severity"] == 0:
+        if key == "invalid" or info["crop"] == "Unknown" or info["severity"] == 0 or not info.get("plant_id"):
             continue
         sev = [None, "Low", "Moderate", "High"][info["severity"]]
         kb.append(f"- {info['crop']} / {info['name']} (severity {sev}): treatment: {info['treatment']}")
@@ -467,7 +465,13 @@ def gemini_enabled():
 
 
 def chat(message, lang="en", context=None):
-    context = context or {}
+    context = dict(context or {})
+    # Drop last-scan context for plants outside the active catalogue. This keeps
+    # historical knowledge records from resurfacing through old browser state.
+    if context.get("crop") and resolve_plant_id(context["crop"]) is None:
+        context.pop("crop", None)
+        context.pop("disease", None)
+        context.pop("severity", None)
     lang = lang if lang in LANGS else "en"
     msg = (message or "").strip()
     if not msg:

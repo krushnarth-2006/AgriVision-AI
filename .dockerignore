@@ -1,0 +1,83 @@
+# Git
+.git/
+.gitignore
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+
+# Frontend assets are included only by Dockerfile.frontend's explicit COPY list.
+*.html
+css/
+js/
+docs/
+sw.js
+manifest.webmanifest
+assets/images/PHOTO_CREDITS.md
+
+# Allow the static-site image to copy its public files while keeping the backend
+# image's explicit COPY list limited to application code and selected models.
+!index.html
+!ai.html
+!dashboard.html
+!weather.html
+!about.html
+!team.html
+!contact.html
+!css/
+!css/**
+!js/
+!js/**
+!locales/
+!locales/**
+!sw.js
+!manifest.webmanifest
+!assets/
+!assets/images/
+!assets/images/*.jpg
+!data/
+!data/market.json
+!data/risk_rules.json
+!data/icon.svg
+!data/icon-192.png
+!data/icon-512.png
+
+# DVC storage (data tracked by DVC .dvc files, not the storage blob)
+.dvc_storage/
+
+# MLflow runs (mounted as volume at runtime)
+mlruns/
+
+# Exclude auxiliary model exports that are not used by this API image.
+mlops/models/
+
+# Secrets
+.env*
+*.key
+
+# Include only the two registered model artifacts, never the training images.
+data/datasets/**
+!data/datasets/agri_vision_20k/
+!data/datasets/agri_vision_20k/plant_identification/
+!data/datasets/agri_vision_20k/plant_identification/model_artifacts/
+!data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261130_054401/
+!data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261130_054401/**
+!data/datasets/agri_vision_20k/unified_disease_model_artifacts/
+!data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/
+!data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/evaluation_report.json
+!data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/best_model_bundle/
+!data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/best_model_bundle/**
+
+# Dev/editor files
+.vscode/
+*.md
+LICENSE
+CONTRIBUTING.md

@@ -1,0 +1,4 @@
+# Installed only when the existing checkpoint and run metadata are present.
+torch==2.15.0
+transformers==5.24.1
+safetensors==0.8.0

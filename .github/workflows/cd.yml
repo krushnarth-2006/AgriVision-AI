@@ -1,0 +1,86 @@
+name: AgriVision AI CD preparation
+
+on:
+  workflow_run:
+    workflows: ["AgriVision AI CI"]
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  docker-images:
+    name: Build immutable Docker images when production artifacts are available
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out the verified CI commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Check production Docker build inputs without downloading DVC data
+        id: inputs
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+
+          root = Path.cwd()
+          required = [
+              "data/market.json",
+              "data/risk_rules.json",
+              "data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261130_054401/best_model.pt",
+              "data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261130_054401/class_mapping.json",
+              "data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261130_054401/training_config.json",
+              "data/datasets/agri_vision_20k/plant_identification/model_artifacts/run_20261130_054401/evaluation_report.json",
+              "data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/best_model_bundle/model.safetensors",
+              "data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/best_model_bundle/config.json",
+              "data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/best_model_bundle/preprocessor_config.json",
+              "data/datasets/agri_vision_20k/unified_disease_model_artifacts/run_20261129_214703/evaluation_report.json",
+          ]
+          missing = [name for name in required if not (root / name).is_file()]
+          if missing:
+              message = (
+                  "Docker builds were not run because DVC-managed production build inputs "
+                  "are unavailable in this checkout: " + ", ".join(missing) +
+                  ". No DVC pull or data download was attempted."
+              )
+              print(message)
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                  summary.write("## Docker image build\n\n" + message + "\n")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  output.write("available=false\n")
+          else:
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  output.write("available=true\n")
+              print("All production Docker build inputs are present.")
+          PY
+
+      - name: Build backend image tagged with the verified commit SHA
+        if: steps.inputs.outputs.available == 'true'
+        run: docker build --tag "agrivision-ai:${{ github.event.workflow_run.head_sha }}" --file Dockerfile .
+
+      - name: Build frontend image tagged with the verified commit SHA
+        if: steps.inputs.outputs.available == 'true'
+        run: docker build --tag "agrivision-ai-frontend:${{ github.event.workflow_run.head_sha }}" --file Dockerfile.frontend .
+
+      - name: Verify image IDs and report deployment preparation
+        if: steps.inputs.outputs.available == 'true'
+        env:
+          IMAGE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          docker image inspect "agrivision-ai:$IMAGE_SHA" --format '{{.Id}}'
+          docker image inspect "agrivision-ai-frontend:$IMAGE_SHA" --format '{{.Id}}'
+          {
+            echo "## Docker image build"
+            echo "Both images built and inspected for commit \`$IMAGE_SHA\`."
+            echo "Images remain local to this runner; no registry or deployment target is configured."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report deployment target requirement
+        if: always()
+        run: |
+          echo "Live deployment was not attempted. Configure a deployment platform and its protected credentials before enabling release deployment." >> "$GITHUB_STEP_SUMMARY"

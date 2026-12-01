@@ -14,7 +14,9 @@ from knowledge import K, weather_risk
 import gemini
 from plant_taxonomy import resolve_plant_id
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+DATA = Path(os.environ.get(
+    "AGRIVISION_RUNTIME_DATA_DIR", Path(__file__).resolve().parent.parent / "data"
+))
 MARKET = DATA / "market.json"
 
 LANGS = ["en", "mr", "hi"]

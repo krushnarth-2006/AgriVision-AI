@@ -2,7 +2,9 @@ name: AgriVision AI CI
 
 on:
   push:
+    branches: [master]
   pull_request:
+    branches: [master]
 
 permissions:
   contents: read
@@ -99,6 +101,8 @@ jobs:
           python -m pytest -m "not requires_model_artifact" -ra --junitxml=test-results/unit-tests.xml
 
       - name: Start demo backend and smoke-test API
+        env:
+          AGRIVISION_RUNTIME_DATA_DIR: tests/fixtures/runtime_data
         shell: bash
         run: |
           set -euo pipefail
@@ -115,9 +119,54 @@ jobs:
             echo "Backend did not become healthy within 30 seconds." >&2
             exit 1
           fi
-          curl --silent --show-error --fail http://127.0.0.1:8000/diseases | python -c 'import json,sys; data=json.load(sys.stdin); assert isinstance(data,list) and data; print("Disease knowledge endpoint: OK")'
-          curl --silent --show-error --fail -X POST http://127.0.0.1:8000/chat -H 'Content-Type: application/json' -d '{"message":"hello","lang":"en"}' | python -c 'import json,sys; data=json.load(sys.stdin); assert data.get("reply"); print("Chat endpoint: OK")'
-          curl --silent --show-error --fail 'http://127.0.0.1:8000/risk?temp=22&humidity=90&rain=2' | python -c 'import json,sys; data=json.load(sys.stdin); assert isinstance(data,list); print("Weather risk endpoint: OK")'
+          python - <<'PY'
+          import json
+          from urllib.error import HTTPError, URLError
+          from urllib.request import Request, urlopen
+
+          base = "http://127.0.0.1:8000"
+
+          def request_json(path, *, method="GET", payload=None):
+              body = json.dumps(payload).encode("utf-8") if payload is not None else None
+              request = Request(base + path, data=body, method=method,
+                                headers={"Content-Type": "application/json"} if body else {})
+              try:
+                  with urlopen(request, timeout=10) as response:
+                      status = response.status
+                      content_type = response.headers.get("Content-Type", "")
+                      raw = response.read()
+              except HTTPError as error:
+                  excerpt = error.read(500).decode("utf-8", errors="replace")
+                  raise SystemExit(f"{method} {path}: HTTP {error.code}; response excerpt: {excerpt!r}")
+              except URLError as error:
+                  raise SystemExit(f"{method} {path}: request failed: {error.reason}") from error
+              if not 200 <= status < 300:
+                  excerpt = raw[:500].decode("utf-8", errors="replace")
+                  raise SystemExit(f"{method} {path}: HTTP {status}; response excerpt: {excerpt!r}")
+              if "json" not in content_type.lower():
+                  excerpt = raw[:500].decode("utf-8", errors="replace")
+                  raise SystemExit(f"{method} {path}: HTTP {status}, expected JSON; response excerpt: {excerpt!r}")
+              try:
+                  return json.loads(raw)
+              except json.JSONDecodeError as error:
+                  excerpt = raw[:500].decode("utf-8", errors="replace")
+                  raise SystemExit(f"{method} {path}: HTTP {status}, invalid JSON; response excerpt: {excerpt!r}") from error
+
+          diseases = request_json("/diseases")
+          if not isinstance(diseases, list) or not diseases:
+              raise SystemExit("GET /diseases returned HTTP 200 but not a non-empty list.")
+          print("Disease knowledge endpoint: OK")
+
+          chat = request_json("/chat", method="POST", payload={"message": "hello", "lang": "en"})
+          if not chat.get("reply"):
+              raise SystemExit("POST /chat returned HTTP 200 but no reply.")
+          print("Chat endpoint: OK")
+
+          risks = request_json("/risk?temp=22&humidity=90&rain=2")
+          if not isinstance(risks, list) or not risks or not any(item.get("level") == "High" for item in risks):
+              raise SystemExit("GET /risk returned HTTP 200 but no expected high-risk fixture result.")
+          print("Weather risk endpoint: OK")
+          PY
 
       - name: Verify frontend entry points
         run: |
@@ -147,8 +196,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
-          cache-dependency-path: requirements-ci.txt
 
       - name: Validate existing checkpoint bundle without downloading data
         id: artifact_check
@@ -256,6 +303,7 @@ jobs:
           python -m pip install pip-audit
           pip-audit -r requirements-ci.txt --progress-spinner off
           pip-audit --no-deps --disable-pip -r requirements-runtime.txt --progress-spinner off
+          pip-audit --no-deps --disable-pip -r requirements-ci-artifacts.txt --progress-spinner off
           # DVC currently brings in diskcache 5.6.3; CVE-2025-69872 has no
           # patched upstream release. Keep auditing the full dev lock while
           # documenting this single unfixable advisory explicitly.

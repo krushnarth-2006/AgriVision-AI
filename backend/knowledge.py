@@ -1,12 +1,16 @@
 """Disease knowledge base and weather-risk engine (no ML dependencies)."""
 import json
+import os
 import re
 from pathlib import Path
 
 from plant_taxonomy import resolve_plant_id
 from disease_taxonomy import resolve_label_id
 
-RULES_PATH = Path(__file__).resolve().parent.parent / "data" / "risk_rules.json"
+RUNTIME_DATA_DIR = Path(os.environ.get(
+    "AGRIVISION_RUNTIME_DATA_DIR", Path(__file__).resolve().parent.parent / "data"
+))
+RULES_PATH = RUNTIME_DATA_DIR / "risk_rules.json"
 
 # key -> crop, name, severity (0 none .. 3 high), symptoms, treatment, organic, prevention, Hindi name/treatment
 K = {}

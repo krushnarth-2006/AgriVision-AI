@@ -1,0 +1,7 @@
+{
+  "note": "CI test fixture only. This is not production market data.",
+  "updated": "fixture",
+  "prices": [
+    {"crop": "Fixture Crop", "price": 0, "change": 0}
+  ]
+}

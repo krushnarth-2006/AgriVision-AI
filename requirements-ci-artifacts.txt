@@ -1,4 +1,5 @@
-# Installed only when the existing checkpoint and run metadata are present.
-torch==2.15.0
+# Installed only when existing checkpoint bundles and run metadata are present.
+# Pin the official CPU wheel so checkpoint tests do not install CUDA libraries.
+torch==2.15.0+cpu
 transformers==5.24.1
 safetensors==0.8.0

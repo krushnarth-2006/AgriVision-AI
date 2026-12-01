@@ -1,0 +1,13 @@
+{
+  "note": "CI test fixture only. Synthetic thresholds for deterministic tests.",
+  "rules": [
+    {
+      "crop": "Potato",
+      "disease": "Late Blight",
+      "tmin": 10,
+      "tmax": 25,
+      "hmin": 80,
+      "tip": "CI fixture advisory."
+    }
+  ]
+}

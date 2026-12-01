@@ -222,7 +222,7 @@ jobs:
 
       - name: Install pinned dependencies for checkpoint tests
         if: steps.artifact_check.outputs.available == 'true'
-        run: python -m pip install -r requirements-ci.txt -r requirements-ci-artifacts.txt
+        run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-ci.txt -r requirements-ci-artifacts.txt
 
       - name: Run real checkpoint integration tests
         if: steps.artifact_check.outputs.available == 'true'
@@ -256,7 +256,10 @@ jobs:
           python -m pip install pip-audit
           pip-audit -r requirements-ci.txt --progress-spinner off
           pip-audit --no-deps --disable-pip -r requirements-runtime.txt --progress-spinner off
-          pip-audit --no-deps --disable-pip -r requirements-dev-py314.txt --progress-spinner off
+          # DVC currently brings in diskcache 5.6.3; CVE-2025-69872 has no
+          # patched upstream release. Keep auditing the full dev lock while
+          # documenting this single unfixable advisory explicitly.
+          pip-audit --no-deps --disable-pip -r requirements-dev-py314.txt --ignore-vuln CVE-2025-69872 --progress-spinner off
 
       - name: Check source for Google API key patterns without printing matches
         shell: bash

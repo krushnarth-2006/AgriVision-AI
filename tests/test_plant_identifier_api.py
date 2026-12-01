@@ -110,7 +110,9 @@ def test_checkpoint_loads_with_exact_14_class_catalogue_mapping():
 
 
 def test_inference_preprocessing_matches_candidate2_validation_transform(tmp_path):
-    import torch
+    torch = pytest.importorskip(
+        "torch", reason="PyTorch is optional; candidate preprocessing requires the CPU artifact-test extra."
+    )
     from mlops.training.train_plant_identifier_candidate2 import _dataset
     from plant_identifier import INPUT_SIZE, preprocess_candidate2
 
@@ -252,13 +254,13 @@ def test_local_candidate_demo_requires_both_explicit_demo_flags(monkeypatch):
 
     def fake_route(_image, *, plant_id=None, plant_result=None, local_candidate_demo=False):
         calls.append(local_candidate_demo)
-        mapping = json.loads((RUN_DIR / "class_mapping.json").read_text(encoding="utf-8"))
+        plants = load_catalog()["plants"][:14]
         return {
             "plant_id": "plant.apple", "plant_name": "Apple", "plant_confidence": 0.99,
             "plant_model_id": "plant-model", "plant_model_version": "candidate-2",
             "plant_model_status": "candidate", "plant_predictions": [
-                {"plant_id": item["plant_id"], "plant_name": item["plant_id"], "probability": 1 / 14}
-                for item in mapping["classes"]
+                {"plant_id": item["plant_id"], "plant_name": item["display_name"], "probability": 1 / 14}
+                for item in plants
             ],
             "routing_decision": "unsupported", "disease_model_status": "candidate_not_active",
             "disease_coverage_supported": True, "disease_detection_available": False,
